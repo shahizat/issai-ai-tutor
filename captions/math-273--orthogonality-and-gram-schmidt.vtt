@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.858
+Two vectors point in almost the same direction.
+
+00:00:02.858 --> 00:00:06.933
+How can you get two perpendicular vectors that span the same plane?
+
+00:00:11.300 --> 00:00:12.212
+Here is a hint.
+
+00:00:12.212 --> 00:00:16.045
+Split the second vector into a part along the first and a rest.
+
+00:00:16.045 --> 00:00:17.444
+Which part do you keep?
+
+00:00:20.800 --> 00:00:24.696
+The dot product measures how much two vectors share a direction.
+
+00:00:24.696 --> 00:00:28.288
+Gram-Schmidt removes the shared part, one vector at a time.
+
+00:00:28.900 --> 00:00:29.997
+For example.
+
+00:00:29.997 --> 00:00:32.833
+Take u = (1, 0) and v = (3, 2).
+
+00:00:32.833 --> 00:00:35.759
+The part of v along u is (3, 0).
+
+00:00:35.759 --> 00:00:39.417
+The rest, (0, 2), is perpendicular to u.
+
+00:00:40.100 --> 00:00:43.637
+Someone says: Perpendicular vectors must have length 1.
+
+00:00:43.637 --> 00:00:44.473
+Do you agree?
+
+00:00:46.800 --> 00:00:47.375
+Your turn.
+
+00:00:47.375 --> 00:00:51.920
+What does Gram-Schmidt produce if the second vector is a multiple of the first?

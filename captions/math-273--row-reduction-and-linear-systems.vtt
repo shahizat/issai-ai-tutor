@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.422
+The last row after row reduction is: zero, zero, zero, and 5 on the right side.
+
+00:00:05.422 --> 00:00:07.893
+What does this say about the system?
+
+00:00:12.200 --> 00:00:13.208
+Here is a hint.
+
+00:00:13.208 --> 00:00:16.637
+Write that last row as an equation with x, y and z.
+
+00:00:20.000 --> 00:00:24.000
+Row operations change the equations but not the solutions.
+
+00:00:24.000 --> 00:00:30.069
+The final form shows which case you have: no solution, one solution, or infinitely many.
+
+00:00:30.700 --> 00:00:31.809
+For example.
+
+00:00:31.809 --> 00:00:36.801
+x + y = 2 and 2x + 2y = 4 reduce to one real equation.
+
+00:00:36.801 --> 00:00:40.407
+Every point on that line is a solution.
+
+00:00:41.100 --> 00:00:46.358
+Someone says: Two equations with two unknowns always have exactly one solution.
+
+00:00:46.358 --> 00:00:47.223
+Do you agree?
+
+00:00:49.600 --> 00:00:50.275
+Your turn.
+
+00:00:50.275 --> 00:00:53.111
+A system has more unknowns than equations.
+
+00:00:53.111 --> 00:00:55.744
+Which of the three cases is impossible?

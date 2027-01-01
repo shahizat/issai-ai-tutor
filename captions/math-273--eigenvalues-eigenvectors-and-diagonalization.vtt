@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.326
+You apply a matrix 100 times to one of its eigenvectors, and the eigenvalue is 1/2.
+
+00:00:06.326 --> 00:00:07.317
+What is left?
+
+00:00:11.700 --> 00:00:12.669
+Here is a hint.
+
+00:00:12.669 --> 00:00:15.639
+What happens to an eigenvector after one step?
+
+00:00:15.639 --> 00:00:16.543
+And after two?
+
+00:00:19.900 --> 00:00:23.361
+An eigenvector keeps its line and is only scaled.
+
+00:00:23.361 --> 00:00:29.436
+In a basis of eigenvectors the matrix is diagonal, so powers become powers of numbers.
+
+00:00:30.100 --> 00:00:30.991
+For example.
+
+00:00:30.991 --> 00:00:36.409
+The diagonal matrix with entries 2 and 3 has eigenvectors along the axes.
+
+00:00:36.409 --> 00:00:40.788
+Its tenth power scales them by 2 to the 10 and 3 to the 10.
+
+00:00:41.400 --> 00:00:44.625
+Someone says: Every matrix can be diagonalized.
+
+00:00:44.625 --> 00:00:45.517
+Do you agree?
+
+00:00:47.900 --> 00:00:48.571
+Your turn.
+
+00:00:48.571 --> 00:00:54.876
+Which real 2 by 2 matrix has no real eigenvectors, and why can you see it without calculation?

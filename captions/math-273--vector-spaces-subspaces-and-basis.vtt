@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.584
+Is the line y = x + 1 a subspace of the plane?
+
+00:00:07.900 --> 00:00:08.897
+Here is a hint.
+
+00:00:08.897 --> 00:00:12.355
+Every subspace has to contain one particular vector.
+
+00:00:12.355 --> 00:00:13.020
+Which one?
+
+00:00:16.400 --> 00:00:20.176
+A subspace is closed: adding and scaling never take you out.
+
+00:00:20.176 --> 00:00:25.275
+A basis is a smallest set of vectors that reaches everything, with none to spare.
+
+00:00:25.900 --> 00:00:26.864
+For example.
+
+00:00:26.864 --> 00:00:30.641
+The line y = x is a subspace with basis (1, 1).
+
+00:00:30.641 --> 00:00:34.497
+Its dimension is 1, although it sits in a plane.
+
+00:00:35.100 --> 00:00:39.726
+Someone says: Any three vectors in three-dimensional space form a basis.
+
+00:00:39.726 --> 00:00:40.561
+Do you agree?
+
+00:00:42.900 --> 00:00:43.447
+Your turn.
+
+00:00:43.447 --> 00:00:47.935
+Two different bases of the same space: can they have different numbers of vectors?

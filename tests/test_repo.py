@@ -55,8 +55,8 @@ class Ladder(unittest.TestCase):
 
     def test_policy(self):
         n = tutor.next_rung
-        self.assertEqual(n(0, "idk"), tutor.HINT1); self.assertEqual(n(1, "idk"), tutor.LESSON)
-        self.assertEqual([n(r, "wrong") for r in range(5)], [1, 2, 3, 4, 5]); self.assertEqual(n(0, "tell"), tutor.EXPLAIN); self.assertEqual(n(0, "link"), tutor.LESSON)
+        self.assertEqual(n(0, "idk"), tutor.HINT1); self.assertEqual(n(tutor.HINT1, "idk"), tutor.HINT2)
+        self.assertEqual([n(r, "wrong") for r in range(5)], [1, 2, 3, 4, 5]); self.assertEqual(n(0, "tell"), tutor.EXPLAIN); self.assertEqual(n(0, "link"), tutor.HINT1); self.assertEqual(n(0, "wrong"), tutor.CHECK)
 
     def test_level_needs_independent_answers(self):
         r = lambda k, rung, ok=True, re=False: dict(kind=k, rung=rung, passed=ok, retest=re)
@@ -75,11 +75,18 @@ class Ladder(unittest.TestCase):
     def test_session(self):
         class Fake:
             def judge(self, q, a): return ("correct", "") if a == "good" else ("wrong", "")
-        said, script = [], iter(["I don't know", "I don't know", "good", "", "good", "", "good", "", "good", ""])
+        said, script = [], iter(["I don't know", "good", "", "good", "", "good", "", "good", ""])
         lesson = next(m for m in ITEMS if m["id"] == "bayes-rule")
         res = tutor.Tutor(Fake(), lesson, None, lambda *a: said.append(" ".join(a)), lambda _: next(script)).run()
-        text = "\n".join(said); self.assertIn(lesson["url"], text); self.assertNotIn("80/170", text)
-        self.assertEqual([(r["kind"], r["rung"], r["retest"]) for r in res], [("predict", 3, False), ("explain", 0, False), ("transfer", 0, False), ("predict", 0, True)])
+        text = "\n".join(said); self.assertIn(lesson["url"], text); self.assertIn(lesson["watch"], text); self.assertIn("Hint: ", text); self.assertNotIn("80/170", text)
+        self.assertEqual([(r["kind"], r["rung"], r["retest"]) for r in res], [("predict", tutor.HINT1, False), ("explain", 0, False), ("transfer", 0, False), ("predict", 0, True)])
+
+    def test_topics(self):
+        T = tutor.topics()
+        for t in T:
+            self.assertTrue((ROOT / f"topics/{t['id']}.md").exists()); self.assertTrue((ROOT / f"captions/{t['id'].replace('/', '--')}.vtt").exists(), t["id"]); tutor.topic_notes(t["fields"])
+        for q, want in {"help with determinants": "determinants", "what is a basis": "vector-spaces-subspaces-and-basis", "gram-schmidt": "orthogonality-and-gram-schmidt", "quantum gravity": None}.items():
+            m = tutor.match_topic(q, T); self.assertEqual(m and m["id"].split("/")[1], want, q)
 
 
 if __name__ == "__main__": unittest.main()

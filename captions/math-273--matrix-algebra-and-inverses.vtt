@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.904
+Does A times B equal B times A for matrices?
+
+00:00:02.904 --> 00:00:05.611
+Think of "rotate" and "stretch sideways".
+
+00:00:10.000 --> 00:00:10.976
+Here is a hint.
+
+00:00:10.976 --> 00:00:11.887
+Take a square.
+
+00:00:11.887 --> 00:00:15.206
+Stretch it sideways and then turn it by 90 degrees.
+
+00:00:15.206 --> 00:00:16.443
+Now swap the order.
+
+00:00:19.800 --> 00:00:23.819
+Multiplying matrices means doing one action after another.
+
+00:00:23.819 --> 00:00:29.293
+The inverse undoes the action, and it exists only when no information was lost.
+
+00:00:29.900 --> 00:00:30.699
+For example.
+
+00:00:30.699 --> 00:00:37.089
+A matrix that flattens the plane onto a line has no inverse: many points land on the same place.
+
+00:00:37.700 --> 00:00:42.773
+Someone says: The inverse of AB is the inverse of A times the inverse of B.
+
+00:00:42.773 --> 00:00:43.652
+Do you agree?
+
+00:00:46.000 --> 00:00:46.620
+Your turn.
+
+00:00:46.620 --> 00:00:48.604
+You put on socks and then shoes.
+
+00:00:48.604 --> 00:00:51.269
+What does this say about the inverse of AB?

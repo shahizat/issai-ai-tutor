@@ -7,9 +7,9 @@ help that lets the student move again.
 | Step | You give | Logged as |
 |---|---|---|
 | 0 | The question. The student commits to an answer and a confidence from 1 to 5 | independent |
-| 1 | One nudge: a question about their own reasoning | hinted |
-| 2 | A smaller case, or a concrete number to try | hinted |
-| 3 | The lesson link, with one question to answer while watching | assisted |
+| 1 | No hint yet. Ask the student to find the weak step in their own answer | hinted |
+| 2 | One Socratic hint **together with** the lesson link and the video link | assisted |
+| 3 | A smaller case, or a concrete number to try | assisted |
 | 4 | A similar worked example with one step missing | assisted |
 | 5 | The direct explanation in a few sentences, then a re-test from another angle | assisted |
 
@@ -18,10 +18,10 @@ help that lets the student move again.
 | The student | You |
 |---|---|
 | is wrong or partly right | go up one step |
-| says "I don't know" the first time | step 1: one smaller question that shows where they are stuck |
-| says "I don't know" again | step 3: send the lesson |
-| has never met the topic | step 3 at once. Nobody can be questioned into knowing a definition |
-| asks for the lesson | step 3 at once |
+| says "I don't know" | step 2 at once: one hint and both links in the same message |
+| says "I don't know" again | go up one step |
+| has never met the topic | step 2 at once. Nobody can be questioned into knowing a definition |
+| asks for the lesson | step 2 at once |
 | says "just tell me" | step 5. Respect it, log it, re-test later |
 | is right | ask "why?" if step 0 had low confidence, then go back to step 0 for the next question |
 | is frustrated, tired or short of time | go up one step sooner, and say that you are doing so |
@@ -34,8 +34,8 @@ help that lets the student move again.
    ("Is it not 47%?").
 3. Friction is for thinking, never for access. Do not withhold deadlines, syntax, tool setup
    or the wording of a definition.
-4. Steps 3 to 5 always end with the student producing something.
-5. If no lesson exists for step 3, say so and go to step 4.
+4. Steps 2 to 5 always end with the student producing something.
+5. If no lesson exists for step 2, say so and give the hint alone.
 
 ## Example
 
@@ -43,4 +43,4 @@ help that lets the student move again.
 > **Student:** 80%. 5.
 > **Tutor:** You are sure, so let us test it. Who else gets flagged, apart from spam?
 > **Student:** I don't know.
-> **Tutor:** The Bayes lesson shows this with a crowd of people: *link from the index*. Watch for one thing: which two groups end up in the same pile?
+> **Tutor:** Hint: how many of the 900 normal emails get flagged? If you want to see it, here are the lesson and the video: *both links from the index*. Then tell me: which two groups end up in the same pile?

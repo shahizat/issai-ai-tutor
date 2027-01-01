@@ -4,7 +4,7 @@ AI skills and short video lessons for the **BSc in Artificial Intelligence** at 
 
 [![Bayes' rule lesson](lessons/bayes-rule/preview.gif)](lessons/bayes-rule/README.md)
 
-**Status: pilot.** 12 lessons, drafted with AI and waiting for faculty review. The course catalog covers 40 course entries, and the tutor can teach all of them, but only these 12 topics have a video.
+**Status: pilot.** 12 lessons, drafted with AI and waiting for faculty review. The course catalog covers 40 course entries, and the tutor can teach all of them, but only these 12 topics and MATH 273 have videos.
 
 | Lesson | Courses |
 |---|---|
@@ -21,17 +21,21 @@ AI skills and short video lessons for the **BSc in Artificial Intelligence** at 
 | [Overfitting: when zero error is bad news](lessons/overfitting/README.md) | CSCI 447, CSCI 494, SCAI 220 |
 | [Pointers: why swap() does nothing](lessons/pointers/README.md) | CSCI 151 |
 
+## Short videos for a whole course
+
+[MATH 273 Linear Algebra with Applications](topics/math-273/README.md) is the first course with a page and a narrated video of about one minute for **every** topic. The videos are simpler than the animated lessons above: question, hint, key idea, example, common trap, open question. They are stored in [GitHub Releases](https://github.com/shahizat/issai-ai-tutor/releases/tag/videos-v1). The other courses follow after this one is checked.
+
+To change one, edit `content/math-273.txt`, delete the old mp4 in `videos/`, and run `python tools/build_topics.py && python video/topics.py math-273`. Then upload it with `gh release upload videos-v1 videos/<file>.mp4 --clobber`.
+
 ## What happens when a student is stuck
 
 ```mermaid
 flowchart LR
   A["Question:<br/>predict, and say how sure you are"] -->|right| N[Next, harder question]
-  A -->|"wrong, or first 'I don't know'"| H[One small hint as a question]
-  H -->|"second 'I don't know'"| L["Link to the lesson<br/>+ one thing to watch for"]
-  H -->|still wrong| S[A smaller case] --> L
-  L --> W[Similar example with a gap] --> E[Direct explanation]
-  L -->|right| R[Asked again later, without help]
-  E --> R
+  A -->|"I don't know"| H["Socratic hint<br/>+ lesson link + video link"]
+  A -->|wrong| C["Find the weak step<br/>in your own answer"] -->|still wrong| H
+  H -->|right| R[Asked again later, without help]
+  H -->|still stuck| S[A smaller case] --> W[Similar example with a gap] --> E[Direct explanation] --> R
 ```
 
 Students can always say "send the lesson" or "just tell me". The tutor does as they ask, and brings the idea back later. All the rules are in [friction-ladder.md](skills/issai-socratic-tutor/friction-ladder.md).
@@ -88,6 +92,7 @@ cd - && python video/render.py bayes-rule && python tools/make_previews.py bayes
 ```
 lessons/<id>/     student page, video.mp4, preview, captions
 watch.html        video player, served by GitHub Pages
+content/ topics/  short topics: source text, and the pages made from it
 skills/           the four skills, tutor notes, generated lesson index
 local/            the offline tutor, and a check of how well a model marks answers
 video/            animation engine and one scene file per lesson

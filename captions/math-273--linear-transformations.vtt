@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.558
+You know where a linear map sends (1, 0) and (0, 1).
+
+00:00:03.558 --> 00:00:05.952
+Can you find where it sends (3, 2)?
+
+00:00:10.300 --> 00:00:11.269
+Here is a hint.
+
+00:00:11.269 --> 00:00:14.823
+Write (3, 2) using only the two vectors you know about.
+
+00:00:18.200 --> 00:00:21.377
+A linear map is fixed by what it does to a basis.
+
+00:00:21.377 --> 00:00:24.749
+Put those images in columns and you have its matrix.
+
+00:00:25.400 --> 00:00:26.541
+For example.
+
+00:00:26.541 --> 00:00:34.621
+If (1, 0) goes to (0, 1) and (0, 1) goes to (-1, 0), the map is a turn by 90 degrees.
+
+00:00:34.621 --> 00:00:37.283
+Then (3, 2) goes to (-2, 3).
+
+00:00:37.900 --> 00:00:42.273
+Someone says: Any function whose graph is a straight line is a linear map.
+
+00:00:42.273 --> 00:00:43.041
+Do you agree?
+
+00:00:45.400 --> 00:00:45.973
+Your turn.
+
+00:00:45.973 --> 00:00:49.240
+Is moving every point one unit to the right a linear map?

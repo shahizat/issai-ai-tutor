@@ -1,0 +1,90 @@
+# MATH 273 Linear Algebra with Applications
+
+T: Row reduction and linear systems
+Q: The last row after row reduction is: zero, zero, zero, and 5 on the right side. What does this say about the system?
+A: It has no solution. The row says 0 = 5, which is impossible.
+H: Write that last row as an equation with x, y and z.
+K: Row operations change the equations but not the solutions. The final form shows which case you have: no solution, one solution, or infinitely many.
+E: x + y = 2 and 2x + 2y = 4 reduce to one real equation. Every point on that line is a solution.
+X: Two equations with two unknowns always have exactly one solution.
+N: A system has more unknowns than equations. Which of the three cases is impossible?
+R: Exactly one solution. There is at least one free variable, so there are either no solutions or infinitely many.
+V: pair: 0 = 5 : no solution | 0 = 0 : nothing new
+
+T: Matrix algebra and inverses
+Q: Does A times B equal B times A for matrices? Think of "rotate" and "stretch sideways".
+A: Usually not. Matrices are actions, and the order of two actions can change the result.
+H: Take a square. Stretch it sideways and then turn it by 90 degrees. Now swap the order.
+K: Multiplying matrices means doing one action after another. The inverse undoes the action, and it exists only when no information was lost.
+E: A matrix that flattens the plane onto a line has no inverse: many points land on the same place.
+X: The inverse of AB is the inverse of A times the inverse of B.
+N: You put on socks and then shoes. What does this say about the inverse of AB?
+R: Undo in reverse order: the inverse of AB is the inverse of B times the inverse of A.
+V: math: (AB)^{-1}=B^{-1}A^{-1}
+
+T: Determinants
+Q: A 2 by 2 matrix has determinant 0. What does it do to the unit square?
+A: It flattens it to a line segment or a point, so the area becomes 0. That is why the matrix has no inverse.
+H: The determinant is the factor by which areas change. What is a shape with area 0?
+K: The determinant measures how a matrix scales area or volume. A negative sign means the picture is also flipped. Zero means a dimension has been lost.
+E: The diagonal matrix with entries 2 and 3 has determinant 6: a unit square becomes a 2 by 3 rectangle.
+X: The determinant of A + B is the sum of the determinants.
+N: You double every entry of a 3 by 3 matrix. What happens to the determinant?
+R: It is multiplied by 8, because each of three directions is scaled by 2.
+V: math: \det=ad-bc
+
+T: Vector spaces, subspaces and basis
+Q: Is the line y = x + 1 a subspace of the plane?
+A: No. It does not contain the origin. Also, adding two of its points gives a point that is off the line.
+H: Every subspace has to contain one particular vector. Which one?
+K: A subspace is closed: adding and scaling never take you out. A basis is a smallest set of vectors that reaches everything, with none to spare.
+E: The line y = x is a subspace with basis (1, 1). Its dimension is 1, although it sits in a plane.
+X: Any three vectors in three-dimensional space form a basis.
+N: Two different bases of the same space: can they have different numbers of vectors?
+R: No. Every basis of a space has the same number of vectors. That number is the dimension.
+V: pair: y = x : subspace | y = x + 1 : not a subspace
+
+T: Linear transformations
+Q: You know where a linear map sends (1, 0) and (0, 1). Can you find where it sends (3, 2)?
+A: Yes. It is 3 times the first image plus 2 times the second, because a linear map keeps sums and multiples.
+H: Write (3, 2) using only the two vectors you know about.
+K: A linear map is fixed by what it does to a basis. Put those images in columns and you have its matrix.
+E: If (1, 0) goes to (0, 1) and (0, 1) goes to (-1, 0), the map is a turn by 90 degrees. Then (3, 2) goes to (-2, 3).
+X: Any function whose graph is a straight line is a linear map.
+N: Is moving every point one unit to the right a linear map?
+R: No. It moves the origin, and a linear map must send zero to zero. It is an affine map.
+V: math: T(3e_1+2e_2)=3\,T(e_1)+2\,T(e_2)
+
+T: Orthogonality and Gram-Schmidt
+Q: Two vectors point in almost the same direction. How can you get two perpendicular vectors that span the same plane?
+A: Keep the first. From the second, subtract its projection on the first. What remains is perpendicular to the first.
+H: Split the second vector into a part along the first and a rest. Which part do you keep?
+K: The dot product measures how much two vectors share a direction. Gram-Schmidt removes the shared part, one vector at a time.
+E: Take u = (1, 0) and v = (3, 2). The part of v along u is (3, 0). The rest, (0, 2), is perpendicular to u.
+X: Perpendicular vectors must have length 1.
+N: What does Gram-Schmidt produce if the second vector is a multiple of the first?
+R: The zero vector. This shows that the vectors were dependent and added no new direction.
+V: math: w=v-\frac{v\cdot u}{u\cdot u}\,u
+
+T: Eigenvalues, eigenvectors and diagonalization
+Q: You apply a matrix 100 times to one of its eigenvectors, and the eigenvalue is 1/2. What is left?
+A: The same direction, multiplied by (1/2) to the power 100, so almost zero.
+H: What happens to an eigenvector after one step? And after two?
+K: An eigenvector keeps its line and is only scaled. In a basis of eigenvectors the matrix is diagonal, so powers become powers of numbers.
+E: The diagonal matrix with entries 2 and 3 has eigenvectors along the axes. Its tenth power scales them by 2 to the 10 and 3 to the 10.
+X: Every matrix can be diagonalized.
+N: Which real 2 by 2 matrix has no real eigenvectors, and why can you see it without calculation?
+R: A rotation by 90 degrees, or any angle other than 0 or 180. Every direction is turned, so none keeps its line.
+L: eigenvectors
+V: math: A=PDP^{-1},\quad A^k=PD^kP^{-1}
+
+T: Quadratic forms
+Q: Look at x squared minus y squared near the origin. Is the origin a minimum, a maximum or neither?
+A: Neither. Along x it rises and along y it falls, so it is a saddle.
+H: Walk along the x axis, then along the y axis. Do you go up or down?
+K: A symmetric matrix describes a curved surface. The signs of its eigenvalues tell the shape: all positive is a bowl, all negative a dome, mixed a saddle.
+E: x squared plus 3 y squared has eigenvalues 1 and 3. It is a bowl, steeper along y.
+X: If all entries of the matrix are positive, the form is always positive.
+N: A matrix has first row (1, 2) and second row (2, 1). All entries are positive. Is its form a bowl?
+R: No. The eigenvalues are 3 and minus 1. For x = 1 and y = -1 the form gives minus 2, so it is a saddle.
+V: math: q(x)=x^{T}Ax

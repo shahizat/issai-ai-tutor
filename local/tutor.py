@@ -12,7 +12,7 @@ import argparse, datetime, json, os, pathlib, re, sys, urllib.error, urllib.requ
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/issai-socratic-tutor"
-ASK, HINT1, HINT2, LESSON, WORKED, EXPLAIN = range(6)
+ASK, CHECK, HINT1, HINT2, WORKED, EXPLAIN = range(6)
 
 IDK = re.compile(r"^(?!.*\b(but|think|maybe|но|думаю|мүмкін|бірақ)\b)\W*(i\s+(really\s+)?(don'?t|do not)\s+know|idk|dunno|no idea|not sure|no clue|i'?m (lost|stuck)|\?+|"
                  r"(я\s+)?не\s+знаю|без понятия|не понимаю|білмеймін|білмедім|түсінбедім)\b.{0,40}$|^\W*$", re.I)
@@ -22,6 +22,34 @@ LINK = re.compile(r"\b(send|show|give)\b.*\b(lesson|video|link)\b|^(lesson|video
 
 # ---------------------------------------------------------------- content
 def lessons(): return json.loads((SKILL / "lesson-index.json").read_text("utf-8"))
+
+
+def topics():
+    """Topics with a short video, read from topic-notes/<course>.md."""
+    out = []
+    for p in sorted((SKILL / "topic-notes").glob("*.md")):
+        head, *parts = re.split(r"^## ", p.read_text("utf-8"), flags=re.M); course = re.search(r"notes: (\w+ \d+)", head)[1]
+        for part in parts:
+            url, watch = re.search(r"\[topic page\]\((.*?)\) · \[video\]\((.*?)\)", part).groups(); f = dict(re.findall(r"^\*\*(.*?):\*\* (.*)$", part, re.M))
+            out.append({"id": watch.split("?v=")[1], "title": part.split("\n")[0], "courses": [course], "aliases": [], "url": url, "watch": watch, "fields": f})
+    return out
+
+
+def topic_notes(f):
+    """One question with a reference answer and one open question, in the same shape as notes()."""
+    return [{"kind": "predict", "ask": f["Ask"], "answer": f["Answer"], "hints": [f["Hint"], "Compare your answer with this example. " + f["Example"]], "leak": None},
+            {"kind": "transfer", "ask": f["Open question"], "answer": f["Open answer"], "hints": ["What does the example tell you here? " + f["Example"], f["Hint"]], "leak": None}], \
+           f"Someone says: “{f['Trap to probe']}” Where does that go wrong? Then answer the first question again."
+
+
+STOP = set("the a an of and or to in on for with is are what how why do does i my me it not understand dont don t about explain help teach problems systems first".split())
+def stems(t): return {w[:6] for w in re.findall(r"[a-z0-9+]+", t.lower()) if w not in STOP}
+
+
+def match_topic(text, items):
+    """Find the topic that shares most title words with the text."""
+    want = stems(text); best = max(items, key=lambda m: len(want & stems(m["title"])) + len(want & stems(m["title"])) / (len(stems(m["title"])) + 1), default=None)
+    return best if best and want & stems(best["title"]) else None
 
 
 def notes(lesson_id):
@@ -53,9 +81,9 @@ def classify(text):
 def next_rung(rung, event):
     """The whole teaching policy. rung = help given so far; event = what the student just did."""
     if event == "tell": return EXPLAIN
-    if event == "link": return LESSON if rung < LESSON else WORKED
-    if event == "idk": return HINT1 if rung == ASK else LESSON if rung < LESSON else rung + 1   # the second "don't know" gets the lesson
-    return min(rung + 1, EXPLAIN)                                                               # wrong or partial: one step more help
+    if event == "link": return max(rung, HINT1)                     # send it now, or again
+    if event == "idk": return max(rung + 1, HINT1)                  # a hint and the links, together
+    return min(rung + 1, EXPLAIN)                                   # wrong or partial: first find your own mistake, then one step more help
 
 
 def level(results):
@@ -105,14 +133,14 @@ def one_question(t):
 
 def guarded(followup, q):
     """Drop a model question that gives the answer away. The authored hint is then used alone."""
-    return "" if not followup or re.search(q["leak"], followup, re.I) else followup
+    return "" if not followup or not q["leak"] or re.search(q["leak"], followup, re.I) else followup
 
 
 # ---------------------------------------------------------------- session
 class Tutor:
     def __init__(self, model, lesson, lang=None, say=print, listen=input):
         self.m, self.lesson, self.lang, self.out, self.listen = model, lesson, lang, say, listen
-        self.qs, self.worked = notes(lesson["id"]); self.results = []
+        self.qs, self.worked = topic_notes(lesson["fields"]) if "fields" in lesson else notes(lesson["id"]); self.results = []
 
     def say(self, text):
         if self.lang:
@@ -121,11 +149,14 @@ class Tutor:
         self.out("\n" + text)
 
     def help(self, q, rung, followup=""):
-        if rung in (HINT1, HINT2): self.say(followup or q["hints"][rung - 1]) if rung == HINT1 else self.say(q["hints"][1])
-        elif rung == LESSON:
-            self.say("This lesson covers it. Predict the answer to its first question before you let it play.")
-            self.out(f"  {self.lesson['title']}\n  Lesson: {self.lesson['url']}\n  Video:  {self.lesson['watch']}\n  Offline: {ROOT / 'lessons' / self.lesson['id'] / 'video.mp4'}")
-            self.say("When you are back: " + q["ask"])
+        if rung == CHECK: self.say(followup or "Before I help: which step of your reasoning are you least sure of? Check it, and answer again.")
+        elif rung == HINT1:
+            self.say("Hint: " + q["hints"][0])
+            self.out(f"  Lesson: {self.lesson['url']}\n  Video:  {self.lesson['watch']}")
+            offline = ROOT / "lessons" / self.lesson["id"] / "video.mp4"
+            if offline.exists(): self.out(f"  Offline: {offline}")
+            self.say("Try the hint first. If you open the lesson, come back and answer in your own words: " + q["ask"])
+        elif rung == HINT2: self.say(q["hints"][1])
         elif rung == WORKED: self.say("Here is a similar case with one gap. " + self.worked)
 
     def question(self, q, retest=False):
@@ -173,12 +204,12 @@ def main():
     p.add_argument("--url", default=os.environ.get("TUTOR_URL", "http://localhost:11434/v1")); p.add_argument("--model", default=os.environ.get("TUTOR_MODEL", "qwen3.5:4b"))
     p.add_argument("--lang", help="translate the tutor's messages, for example Russian or Kazakh")
     p.add_argument("--state", type=pathlib.Path, default=pathlib.Path.home() / ".issai-tutor/progress.json")
-    a = p.parse_args(); items = lessons()
-    if a.list: return print("\n".join(f"{m['id']:18} {m['title']}  ({', '.join(m['courses'])})" for m in items))
+    a = p.parse_args(); items = lessons(); extra = topics()
+    if a.list: return print("\n".join(f"{m['id']:28} {m['title']}  ({', '.join(m['courses'])})" for m in items + extra))
     if a.progress:
         d = json.loads(a.state.read_text("utf-8")) if a.state.exists() else {}
         return print("\n".join(f"{k:18} {'#' * v['level']}{'.' * (5 - v['level'])} {v['level']}/5" for k, v in d.items()) or "No sessions yet.")
-    topic = " ".join(a.topic) or input("What do you want to work on? "); lesson = match(topic, items)
+    topic = " ".join(a.topic) or input("What do you want to work on? "); lesson = match(topic, items) or match_topic(topic, extra)
     if not lesson:
         a.state.parent.mkdir(parents=True, exist_ok=True)
         with open(a.state.with_name("missing-lessons.jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps({"date": datetime.date.today().isoformat(), "topic": topic}, ensure_ascii=False) + "\n")

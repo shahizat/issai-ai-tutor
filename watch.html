@@ -9,16 +9,20 @@
 <p id="tip">Pause when the yellow badge appears, and say your prediction before you go on.</p>
 <video id="v" controls playsinline preload="metadata"><track id="t" kind="captions" srclang="en" label="English"></video>
 <p id="cap" aria-live="off"></p>
-<p><a id="back">Lesson page: example, lab and open question</a></p>
+<p><a id="back">Lesson page: example and open question</a></p>
 <script>
   // watch.html?v=bayes-rule
   const id = new URLSearchParams(location.search).get("v") || "";
-  if (/^[a-z0-9-]+$/.test(id)) {
-    v.poster = `lessons/${id}/poster.png`; t.src = `lessons/${id}/captions.vtt`; v.src = `lessons/${id}/video.mp4`;
+  if (/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(id)) {
+    const [owner, repo] = [location.hostname.split(".")[0], location.pathname.split("/")[1]], gh = `https://github.com/${owner}/${repo}`;
+    if (id.includes("/")) {       // topic video, stored in GitHub Releases
+      const f = id.replace("/", "--");
+      t.src = `captions/${f}.vtt`; v.src = `${gh}/releases/download/videos-v1/${f}.mp4`; back.href = `${gh}/blob/main/topics/${id}.md`;
+    } else {
+      v.poster = `lessons/${id}/poster.png`; t.src = `lessons/${id}/captions.vtt`; v.src = `lessons/${id}/video.mp4`; back.href = `${gh}/blob/main/lessons/${id}/README.md`;
+    }
     t.track.mode = "hidden";      // show captions under the picture, where they cover nothing
     t.track.oncuechange = () => cap.textContent = [...t.track.activeCues].map(c => c.text).join(" ");
-    const [owner, repo] = [location.hostname.split(".")[0], location.pathname.split("/")[1]];
-    back.href = `https://github.com/${owner}/${repo}/blob/main/lessons/${id}/README.md`;
   } else tip.textContent = "No lesson was chosen. Open this page from a lesson.";
 </script>
 </html>

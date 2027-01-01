@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.467
+Look at x squared minus y squared near the origin.
+
+00:00:03.467 --> 00:00:06.656
+Is the origin a minimum, a maximum or neither?
+
+00:00:11.000 --> 00:00:12.019
+Here is a hint.
+
+00:00:12.019 --> 00:00:15.077
+Walk along the x axis, then along the y axis.
+
+00:00:15.077 --> 00:00:16.504
+Do you go up or down?
+
+00:00:19.900 --> 00:00:23.039
+A symmetric matrix describes a curved surface.
+
+00:00:23.039 --> 00:00:30.204
+The signs of its eigenvalues tell the shape: all positive is a bowl, all negative a dome, mixed a saddle.
+
+00:00:30.900 --> 00:00:31.833
+For example.
+
+00:00:31.833 --> 00:00:35.799
+x squared plus 3 y squared has eigenvalues 1 and 3.
+
+00:00:35.799 --> 00:00:38.132
+It is a bowl, steeper along y.
+
+00:00:38.800 --> 00:00:44.388
+Someone says: If all entries of the matrix are positive, the form is always positive.
+
+00:00:44.388 --> 00:00:45.243
+Do you agree?
+
+00:00:47.600 --> 00:00:48.329
+Your turn.
+
+00:00:48.329 --> 00:00:52.117
+A matrix has first row (1, 2) and second row (2, 1).
+
+00:00:52.117 --> 00:00:53.938
+All entries are positive.
+
+00:00:53.938 --> 00:00:55.323
+Is its form a bowl?

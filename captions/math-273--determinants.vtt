@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.271
+A 2 by 2 matrix has determinant 0.
+
+00:00:02.271 --> 00:00:04.608
+What does it do to the unit square?
+
+00:00:09.000 --> 00:00:09.980
+Here is a hint.
+
+00:00:09.980 --> 00:00:13.378
+The determinant is the factor by which areas change.
+
+00:00:13.378 --> 00:00:15.208
+What is a shape with area 0?
+
+00:00:18.600 --> 00:00:22.788
+The determinant measures how a matrix scales area or volume.
+
+00:00:22.788 --> 00:00:26.279
+A negative sign means the picture is also flipped.
+
+00:00:26.279 --> 00:00:28.861
+Zero means a dimension has been lost.
+
+00:00:29.500 --> 00:00:30.397
+For example.
+
+00:00:30.397 --> 00:00:37.948
+The diagonal matrix with entries 2 and 3 has determinant 6: a unit square becomes a 2 by 3 rectangle.
+
+00:00:38.600 --> 00:00:42.954
+Someone says: The determinant of A + B is the sum of the determinants.
+
+00:00:42.954 --> 00:00:43.763
+Do you agree?
+
+00:00:46.100 --> 00:00:46.776
+Your turn.
+
+00:00:46.776 --> 00:00:49.613
+You double every entry of a 3 by 3 matrix.
+
+00:00:49.613 --> 00:00:51.775
+What happens to the determinant?
