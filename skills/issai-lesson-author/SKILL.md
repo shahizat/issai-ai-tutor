@@ -49,10 +49,12 @@ Spell out symbols for the voice in `SAY`.
 ```
 python video/render.py <id> --stills /tmp/stills    # look at every frame first
 python video/render.py <id>                         # several minutes on a laptop CPU
+python tools/make_previews.py <id>                  # the moving opening question for the page
 ```
 
 Look at the contact sheet for overlaps, cut-off text and wrong labels. Then watch the whole
-video with sound. Keep the file below 10 MB. GitHub blocks files above 100 MiB.
+video with sound. Keep the file below 10 MB. GitHub blocks files above 100 MiB. GitHub's own file view does not play
+videos, so pages link to `watch.html`, which runs on GitHub Pages.
 
 ## 4. Write the student page
 

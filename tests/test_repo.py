@@ -11,7 +11,7 @@ class Content(unittest.TestCase):
         for p in PAGES:
             m = build_index.front_matter(p); self.assertEqual(m["id"], p.parent.name)
             for k in ("title", "courses", "subskills", "aliases", "review"): self.assertTrue(m.get(k), (p, k))
-            for f in ("video.mp4", "poster.png", "captions.vtt"): self.assertTrue((p.parent / f).exists(), (p, f))
+            for f in ("video.mp4", "preview.gif", "poster.png", "captions.vtt"): self.assertTrue((p.parent / f).exists(), (p, f))
             self.assertLess((p.parent / "video.mp4").stat().st_size, 10e6, p)
 
     def test_courses_exist_in_catalog(self):
@@ -22,6 +22,7 @@ class Content(unittest.TestCase):
     def test_relative_links(self):
         for p in ROOT.rglob("*.md"):
             for u in re.findall(r"\]\(([^)\s#]+)", re.sub(r"```.*?```|`[^`]*`", "", p.read_text("utf-8"), flags=re.S)):
+                u = u.split("?")[0]
                 if "://" not in u and not u.startswith("mailto:"): self.assertTrue((p.parent / u).exists(), f"{p.relative_to(ROOT)} -> {u}")
 
     def test_index_is_current(self):

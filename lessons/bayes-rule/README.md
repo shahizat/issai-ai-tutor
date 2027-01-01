@@ -11,9 +11,11 @@ review: pending-faculty-review
 
 **Before you watch:** write down your own answer to the question in the first 20 seconds of the video. A wrong guess is useful, no guess is not.
 
-[![Watch the video: Bayes' rule: why base rates matter](poster.png)](video.mp4)
+[![Opening question of the video: Bayes' rule: why base rates matter](preview.gif)](https://shahizat.github.io/issai-ai-tutor/watch.html?v=bayes-rule)
 
-**[Watch the video](video.mp4)** (about 65 seconds, with sound) · [captions](captions.vtt)
+**[Watch the video with sound](https://shahizat.github.io/issai-ai-tutor/watch.html?v=bayes-rule)** (about 65 seconds, with captions) · [download it](video.mp4?raw=true)
+
+The moving picture above is only the opening question, without sound.
 
 ## Key idea
 

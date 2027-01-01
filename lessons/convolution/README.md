@@ -11,9 +11,11 @@ review: pending-faculty-review
 
 **Before you watch:** write down your own answer to the question in the first 20 seconds of the video. A wrong guess is useful, no guess is not.
 
-[![Watch the video: Convolution: one small detector, everywhere](poster.png)](video.mp4)
+[![Opening question of the video: Convolution: one small detector, everywhere](preview.gif)](https://shahizat.github.io/issai-ai-tutor/watch.html?v=convolution)
 
-**[Watch the video](video.mp4)** (about 70 seconds, with sound) · [captions](captions.vtt)
+**[Watch the video with sound](https://shahizat.github.io/issai-ai-tutor/watch.html?v=convolution)** (about 70 seconds, with captions) · [download it](video.mp4?raw=true)
+
+The moving picture above is only the opening question, without sound.
 
 ## Key idea
 

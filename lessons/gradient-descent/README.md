@@ -11,9 +11,11 @@ review: pending-faculty-review
 
 **Before you watch:** write down your own answer to the question in the first 20 seconds of the video. A wrong guess is useful, no guess is not.
 
-[![Watch the video: Gradient descent: choosing the step size](poster.png)](video.mp4)
+[![Opening question of the video: Gradient descent: choosing the step size](preview.gif)](https://shahizat.github.io/issai-ai-tutor/watch.html?v=gradient-descent)
 
-**[Watch the video](video.mp4)** (about 78 seconds, with sound) · [captions](captions.vtt)
+**[Watch the video with sound](https://shahizat.github.io/issai-ai-tutor/watch.html?v=gradient-descent)** (about 78 seconds, with captions) · [download it](video.mp4?raw=true)
+
+The moving picture above is only the opening question, without sound.
 
 ## Key idea
 

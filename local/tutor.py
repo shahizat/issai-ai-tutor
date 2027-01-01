@@ -124,7 +124,7 @@ class Tutor:
         if rung in (HINT1, HINT2): self.say(followup or q["hints"][rung - 1]) if rung == HINT1 else self.say(q["hints"][1])
         elif rung == LESSON:
             self.say("This lesson covers it. Predict the answer to its first question before you let it play.")
-            self.out(f"  {self.lesson['title']}\n  Lesson: {self.lesson['url']}\n  Offline: {ROOT / 'lessons' / self.lesson['id'] / 'video.mp4'}")
+            self.out(f"  {self.lesson['title']}\n  Lesson: {self.lesson['url']}\n  Video:  {self.lesson['watch']}\n  Offline: {ROOT / 'lessons' / self.lesson['id'] / 'video.mp4'}")
             self.say("When you are back: " + q["ask"])
         elif rung == WORKED: self.say("Here is a similar case with one gap. " + self.worked)
 

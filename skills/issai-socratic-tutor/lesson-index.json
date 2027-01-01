@@ -25,7 +25,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/agent-loop/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/agent-loop/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=agent-loop"
  },
  {
   "id": "astar-search",
@@ -50,7 +50,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/astar-search/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/astar-search/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=astar-search"
  },
  {
   "id": "attention",
@@ -80,7 +80,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/attention/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/attention/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=attention"
  },
  {
   "id": "bayes-rule",
@@ -105,7 +105,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/bayes-rule/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/bayes-rule/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=bayes-rule"
  },
  {
   "id": "convolution",
@@ -133,7 +133,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/convolution/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/convolution/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=convolution"
  },
  {
   "id": "derivative-limit",
@@ -157,7 +157,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/derivative-limit/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/derivative-limit/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=derivative-limit"
  },
  {
   "id": "diffusion",
@@ -181,7 +181,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/diffusion/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/diffusion/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=diffusion"
  },
  {
   "id": "eigenvectors",
@@ -205,7 +205,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/eigenvectors/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/eigenvectors/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=eigenvectors"
  },
  {
   "id": "gradient-descent",
@@ -231,7 +231,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/gradient-descent/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/gradient-descent/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=gradient-descent"
  },
  {
   "id": "hash-tables",
@@ -258,7 +258,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/hash-tables/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/hash-tables/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=hash-tables"
  },
  {
   "id": "overfitting",
@@ -286,7 +286,7 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/overfitting/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/overfitting/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=overfitting"
  },
  {
   "id": "pointers",
@@ -310,6 +310,6 @@
   ],
   "review": "pending-faculty-review",
   "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/pointers/README.md",
-  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/pointers/video.mp4"
+  "watch": "https://shahizat.github.io/issai-ai-tutor/watch.html?v=pointers"
  }
 ]

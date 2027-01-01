@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISSAI AI Tutor: lesson video</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 16px; padding: 16px; box-sizing: border-box; background: #0B1224; color: #EEF2FF; font: 18px/1.5 system-ui, sans-serif }
+  video { width: min(1120px, 100%); max-height: 78vh; border-radius: 8px; background: #000 } a { color: #5BB0FF } p { margin: 0 } #cap { min-height: 3em; text-align: center; font-size: 20px }
+</style>
+<p id="tip">Pause when the yellow badge appears, and say your prediction before you go on.</p>
+<video id="v" controls playsinline preload="metadata"><track id="t" kind="captions" srclang="en" label="English"></video>
+<p id="cap" aria-live="off"></p>
+<p><a id="back">Lesson page: example, lab and open question</a></p>
+<script>
+  // watch.html?v=bayes-rule
+  const id = new URLSearchParams(location.search).get("v") || "";
+  if (/^[a-z0-9-]+$/.test(id)) {
+    v.poster = `lessons/${id}/poster.png`; t.src = `lessons/${id}/captions.vtt`; v.src = `lessons/${id}/video.mp4`;
+    t.track.mode = "hidden";      // show captions under the picture, where they cover nothing
+    t.track.oncuechange = () => cap.textContent = [...t.track.activeCues].map(c => c.text).join(" ");
+    const [owner, repo] = [location.hostname.split(".")[0], location.pathname.split("/")[1]];
+    back.href = `https://github.com/${owner}/${repo}/blob/main/lessons/${id}/README.md`;
+  } else tip.textContent = "No lesson was chosen. Open this page from a lesson.";
+</script>
+</html>

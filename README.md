@@ -2,7 +2,7 @@
 
 AI skills and short video lessons for the **BSc in Artificial Intelligence** at Nazarbayev University. The tutor asks before it tells. When a student is stuck, it sends the right lesson from this repository.
 
-[![Bayes' rule lesson](lessons/bayes-rule/poster.png)](lessons/bayes-rule/README.md)
+[![Bayes' rule lesson](lessons/bayes-rule/preview.gif)](lessons/bayes-rule/README.md)
 
 **Status: pilot.** 12 lessons, drafted with AI and waiting for faculty review. The course catalog covers 40 course entries, and the tutor can teach all of them, but only these 12 topics have a video.
 
@@ -82,16 +82,19 @@ pip install -r video/requirements.txt          # ffmpeg is needed too
 mkdir -p ~/models && cd ~/models
 curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
 curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-cd - && python video/render.py bayes-rule
+cd - && python video/render.py bayes-rule && python tools/make_previews.py bayes-rule
 ```
 
 ```
-lessons/<id>/     student page, video.mp4, poster, captions
+lessons/<id>/     student page, video.mp4, preview, captions
+watch.html        video player, served by GitHub Pages
 skills/           the four skills, tutor notes, generated lesson index
 local/            the offline tutor, and a check of how well a model marks answers
 video/            animation engine and one scene file per lesson
 tools/ tests/     index builder and automatic checks
 ```
+
+GitHub does not play video files in its file view. The **Watch** links open `watch.html` on GitHub Pages, which on a free account needs a public repository. Turn it on in Settings > Pages > Deploy from branch `main`.
 
 If you move or rename the repository, run `python tools/build_index.py --base https://github.com/<owner>/<repo>`.
 
