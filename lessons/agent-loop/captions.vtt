@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.142
+A language model on its own can only write text.
+
+00:00:03.142 --> 00:00:04.713
+An agent runs in a loop:
+
+00:00:04.713 --> 00:00:08.903
+it plans, it acts by calling a tool, and it observes the result.
+
+00:00:08.903 --> 00:00:11.391
+Here the tool came back with an error.
+
+00:00:11.391 --> 00:00:13.355
+What should the agent do next?
+
+00:00:17.833 --> 00:00:19.689
+This is the classic failure.
+
+00:00:19.689 --> 00:00:22.538
+The agent writes a confident answer anyway.
+
+00:00:22.538 --> 00:00:23.533
+It sounds fine.
+
+00:00:23.533 --> 00:00:26.515
+But nothing it observed supports that number.
+
+00:00:26.515 --> 00:00:30.292
+An answer is only grounded if an observation backs it up.
+
+00:00:30.750 --> 00:00:34.334
+A better agent reads the error, and changes its plan.
+
+00:00:34.334 --> 00:00:37.851
+A timeout is often temporary, so it tries once more.
+
+00:00:37.851 --> 00:00:39.406
+Now there is real data.
+
+00:00:39.406 --> 00:00:43.870
+The answer turns out to be no, and it says how old the reading is.
+
+00:00:44.333 --> 00:00:45.456
+Loops need limits.
+
+00:00:45.456 --> 00:00:48.576
+Cap the number of steps, so it cannot run forever.
+
+00:00:48.576 --> 00:00:51.010
+Give it only the tools this task needs.
+
+00:00:51.010 --> 00:00:55.128
+And for anything that is hard to undo, have it ask a person first.
+
+00:00:55.583 --> 00:00:56.221
+Your turn.
+
+00:00:56.221 --> 00:01:00.045
+The agent opens a web page, and the page contains a command.
+
+00:01:00.045 --> 00:01:01.638
+Should the agent obey it?
+
+00:01:01.638 --> 00:01:05.717
+And which of the three limits would reduce the damage if it did?

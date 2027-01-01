@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.910
+Here is a swap function in C.
+
+00:00:01.910 --> 00:00:04.610
+It takes two integers and exchanges them.
+
+00:00:04.610 --> 00:00:09.484
+We start with a equal to three, and b equal to seven, and then we call it.
+
+00:00:09.484 --> 00:00:11.328
+What are a and b afterwards?
+
+00:00:15.792 --> 00:00:19.019
+When you call a function, C copies the values.
+
+00:00:19.019 --> 00:00:21.756
+So x and y are new boxes in new places.
+
+00:00:21.756 --> 00:00:26.456
+The function swaps the copies perfectly, and then throws them away.
+
+00:00:26.456 --> 00:00:28.421
+The originals never changed.
+
+00:00:28.875 --> 00:00:31.218
+Now pass the addresses instead.
+
+00:00:31.218 --> 00:00:33.107
+P holds the address of a.
+
+00:00:33.107 --> 00:00:34.997
+Q holds the address of b.
+
+00:00:34.997 --> 00:00:39.380
+Writing to star p follows the arrow, and changes a itself.
+
+00:00:39.380 --> 00:00:41.042
+Then star q changes b.
+
+00:00:41.042 --> 00:00:43.083
+This time the swap is real.
+
+00:00:43.542 --> 00:00:45.483
+Three symbols to keep apart.
+
+00:00:45.483 --> 00:00:47.702
+Ampersand a is the address of a.
+
+00:00:47.702 --> 00:00:51.376
+Int star p declares a variable that holds an address.
+
+00:00:51.376 --> 00:00:54.219
+Star p, in use, is the value found there.
+
+00:00:54.219 --> 00:00:58.795
+C still passes a copy, but a copied address leads to the original.
+
+00:00:59.250 --> 00:00:59.903
+Your turn.
+
+00:00:59.903 --> 00:01:03.759
+This function allocates memory and stores the address in p.
+
+00:01:03.759 --> 00:01:05.915
+After the call, what does r hold?
+
+00:01:05.915 --> 00:01:07.549
+And how would you fix it?

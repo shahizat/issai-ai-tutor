@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.430
+Here is the curve x².
+
+00:00:01.430 --> 00:00:02.928
+Take two points on it:
+
+00:00:02.928 --> 00:00:06.401
+one at x equals one, and one a gap h further along.
+
+00:00:06.401 --> 00:00:10.283
+With a gap of one, the line between them has slope three.
+
+00:00:10.750 --> 00:00:12.034
+Now shrink the gap.
+
+00:00:12.034 --> 00:00:13.791
+Half gives two point five.
+
+00:00:13.791 --> 00:00:15.819
+One tenth gives two point one.
+
+00:00:15.819 --> 00:00:16.900
+Before we go on:
+
+00:00:16.900 --> 00:00:19.603
+what number is the slope heading toward?
+
+00:00:24.083 --> 00:00:27.134
+It is tempting to just set the gap to zero.
+
+00:00:27.134 --> 00:00:31.816
+But then both points are the same point, and the formula says 0/0.
+
+00:00:31.816 --> 00:00:33.235
+That is not a slope.
+
+00:00:33.708 --> 00:00:36.678
+So simplify first, while h is not zero.
+
+00:00:36.678 --> 00:00:39.495
+The top becomes two h plus h squared.
+
+00:00:39.495 --> 00:00:41.856
+Divide by h, and you get 2 + h.
+
+00:00:41.856 --> 00:00:45.815
+As h shrinks, that gets as close to two as you like.
+
+00:00:45.815 --> 00:00:48.023
+That limit is the derivative.
+
+00:00:48.500 --> 00:00:49.195
+Your turn.
+
+00:00:49.195 --> 00:00:49.682
+Look at
+
+00:00:49.682 --> 00:00:49.751
+x
+
+00:00:49.751 --> 00:00:50.446
+, at zero.
+
+00:00:50.446 --> 00:00:53.505
+Slide in from the left, then from the right.
+
+00:00:53.505 --> 00:00:55.173
+Do the two slopes agree?
+
+00:00:55.173 --> 00:00:58.996
+And what does that tell you about the derivative there?

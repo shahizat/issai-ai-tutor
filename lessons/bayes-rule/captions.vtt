@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.698
+Picture a thousand people.
+
+00:00:01.698 --> 00:00:03.005
+Ten of them are ill.
+
+00:00:03.005 --> 00:00:10.321
+A test catches ninety percent of ill people, but it also gives a false alarm for nine percent of healthy people.
+
+00:00:10.321 --> 00:00:11.496
+You test positive.
+
+00:00:11.496 --> 00:00:13.717
+How likely is it that you are ill?
+
+00:00:19.208 --> 00:00:20.002
+Count heads.
+
+00:00:20.002 --> 00:00:22.781
+Of the ten ill people, nine test positive.
+
+00:00:22.781 --> 00:00:28.140
+Of the nine hundred and ninety healthy people, nine percent is about eighty-nine.
+
+00:00:28.140 --> 00:00:29.662
+They test positive too.
+
+00:00:30.125 --> 00:00:33.446
+You are somewhere among these ninety-eight positives.
+
+00:00:33.446 --> 00:00:35.075
+Only nine of them are ill.
+
+00:00:35.075 --> 00:00:38.020
+Nine out of ninety-eight is about nine percent.
+
+00:00:38.020 --> 00:00:39.085
+Far below ninety.
+
+00:00:39.542 --> 00:00:43.340
+Bayes' rule is that same head count, written as a formula.
+
+00:00:43.340 --> 00:00:46.221
+The common mistake is to swap the two sides.
+
+00:00:46.221 --> 00:00:51.787
+The chance of a positive given illness is not the chance of illness given a positive.
+
+00:00:52.250 --> 00:00:52.860
+Your turn.
+
+00:00:52.860 --> 00:00:56.643
+You take a second, independent test, and it is positive again.
+
+00:00:56.643 --> 00:00:59.327
+What is your starting probability this time?
+
+00:00:59.327 --> 00:01:02.255
+Estimate the new answer before you calculate it.

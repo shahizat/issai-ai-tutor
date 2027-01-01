@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.410
+We want the shortest path from S to G, around a wall.
+
+00:00:03.410 --> 00:00:07.464
+Uniform-cost search always opens the cell closest to the start.
+
+00:00:07.464 --> 00:00:11.904
+How much of this grid do you think it opens before reaching the goal?
+
+00:00:16.375 --> 00:00:17.689
+It opens 167 cells.
+
+00:00:17.689 --> 00:00:24.813
+It finds a shortest path, but it spreads out in every direction, including directly away from the goal.
+
+00:00:24.813 --> 00:00:29.239
+It knows where it has been, and nothing about where it is going.
+
+00:00:29.708 --> 00:00:30.714
+A* adds a hint.
+
+00:00:30.714 --> 00:00:37.486
+For each cell, take the steps so far, called g, and add an estimate of the steps remaining, called h.
+
+00:00:37.486 --> 00:00:40.503
+Always open the cell with the smallest total.
+
+00:00:40.958 --> 00:00:42.480
+Same grid, same goal.
+
+00:00:42.480 --> 00:00:46.828
+This time it opens 107 cells, and the path is just as short.
+
+00:00:46.828 --> 00:00:50.016
+Notice that it still explores near the wall.
+
+00:00:50.016 --> 00:00:53.566
+The hint ignores walls, so it can be too hopeful.
+
+00:00:54.042 --> 00:00:55.751
+Being too hopeful is safe.
+
+00:00:55.751 --> 00:00:59.563
+If h never overestimates, the path is guaranteed shortest.
+
+00:00:59.563 --> 00:01:00.220
+Your turn.
+
+00:01:00.220 --> 00:01:03.441
+Suppose we triple h, so that it can overestimate.
+
+00:01:03.441 --> 00:01:06.202
+What might you gain, and what do you lose?

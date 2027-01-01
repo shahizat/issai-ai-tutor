@@ -1,0 +1,4 @@
+video/.cache/
+__pycache__/
+*.wav
+.venv/

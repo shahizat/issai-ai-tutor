@@ -1,0 +1,434 @@
+[
+ {
+  "lesson": "derivative-limit",
+  "question": "predict",
+  "answer": "It approaches 6.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "derivative-limit",
+  "question": "predict",
+  "answer": "It approaches 9, because 3 squared is 9.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "derivative-limit",
+  "question": "explain",
+  "answer": "You would get 0/0, which is undefined, since both points are the same.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "derivative-limit",
+  "question": "explain",
+  "answer": "Because h is always a positive number in calculus.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "derivative-limit",
+  "question": "transfer",
+  "answer": "No: the slope is -1 from the left and +1 from the right, so there is no single limit.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "derivative-limit",
+  "question": "transfer",
+  "answer": "Yes, it is 0, because the graph has its minimum there.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "predict",
+  "answer": "It becomes (4,0), so yes it is an eigenvector with eigenvalue 4.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "predict",
+  "answer": "It becomes (4,2), so it is not an eigenvector.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "explain",
+  "answer": "Otherwise the matrix is invertible and the only solution is v = 0, which is not allowed.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "explain",
+  "answer": "Because eigenvalues have to be zero.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "transfer",
+  "answer": "No, every arrow turns by 90 degrees, and λ² + 1 = 0 has no real roots.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "eigenvectors",
+  "question": "transfer",
+  "answer": "Yes, (1, 0) is one, because it keeps its length.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "predict",
+  "answer": "80 flagged spam and 90 flagged normal, so 80/170, about 47%.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "predict",
+  "answer": "80%, because the filter catches 80% of spam.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "explain",
+  "answer": "Because healthy people are far more numerous, so their false alarms outnumber the true positives.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "explain",
+  "answer": "Because the test is badly made and random.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "transfer",
+  "answer": "About 50%, because the starting point is now 9% instead of 1%.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "bayes-rule",
+  "question": "transfer",
+  "answer": "About 18%, because you add 9% twice.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "pointers",
+  "question": "predict",
+  "answer": "Still 5, since x is only a copy of n.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "pointers",
+  "question": "predict",
+  "answer": "9, because f assigns 9 to it.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "pointers",
+  "question": "explain",
+  "answer": "p = q only redirects the local pointer, but *p = *q changes the caller's variable.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "pointers",
+  "question": "explain",
+  "answer": "They do the same thing, both swap the values.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "pointers",
+  "question": "transfer",
+  "answer": "r is still NULL since p is a copy. Return the pointer or pass &r with int **p.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "pointers",
+  "question": "transfer",
+  "answer": "r points to the new memory, so nothing needs fixing.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "predict",
+  "answer": "Just one, all of them have remainder 0.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "predict",
+  "answer": "Four, one for each key.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "explain",
+  "answer": "Keys must be spread evenly and the load factor kept small by resizing.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "explain",
+  "answer": "The keys must be sorted first.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "transfer",
+  "answer": "125 each. Doubling happens rarely, so spread over all the inserts the cost is constant.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "hash-tables",
+  "question": "transfer",
+  "answer": "8 per chain, and resizing is not worth it.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "predict",
+  "answer": "Uniform cost search, the same as Dijkstra.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "predict",
+  "answer": "Depth-first search, since there is no heuristic.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "explain",
+  "answer": "Because a cell on the best path never looks more expensive than it is, so it gets opened before a longer route is accepted.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "explain",
+  "answer": "Because underestimates make the algorithm explore every cell.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "transfer",
+  "answer": "It is faster as it opens fewer cells, but the path may not be the shortest any more.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "astar-search",
+  "question": "transfer",
+  "answer": "You gain a shorter path and lose nothing.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "predict",
+  "answer": "0.5, because 1 - 0.25*2.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "predict",
+  "answer": "0.75, because 1 - 0.25.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "explain",
+  "answer": "The learning rate is too large, so it overshoots the minimum and ends up higher.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "explain",
+  "answer": "The model has too few parameters.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "transfer",
+  "answer": "w2 is steeper so it limits the step, and w1 then converges slowly.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "gradient-descent",
+  "question": "transfer",
+  "answer": "w1, because it comes first and has the smaller coefficient.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "predict",
+  "answer": "B, since its validation error is lower and the gap is small.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "predict",
+  "answer": "A, because it has the lowest training error.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "explain",
+  "answer": "It learned the noise in the training set, and that does not repeat in new data.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "explain",
+  "answer": "It cannot be worse; zero error is the best possible.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "transfer",
+  "answer": "Training error goes up since it cannot hit all points, new-data error goes down, so the gap shrinks.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "overfitting",
+  "question": "transfer",
+  "answer": "Both stay the same because the model is the same.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "convolution",
+  "question": "predict",
+  "answer": "0, since -15 and +15 cancel.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "convolution",
+  "question": "predict",
+  "answer": "45, because 9 pixels times 5.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "convolution",
+  "question": "explain",
+  "answer": "Because the same small filter is reused at every position.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "convolution",
+  "question": "explain",
+  "answer": "Because images are compressed before they enter the layer.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "convolution",
+  "question": "transfer",
+  "answer": "It is zero everywhere as left and right are equal. Rotate the filter so the rows are -1,0,1.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "convolution",
+  "question": "transfer",
+  "answer": "It is still 3 at the edge, since an edge is an edge.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "attention",
+  "question": "predict",
+  "answer": "One third each.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "attention",
+  "question": "predict",
+  "answer": "1 each, because they are all equally important.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "attention",
+  "question": "explain",
+  "answer": "Large vectors give large dot products, then softmax becomes almost one-hot and gradients vanish.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "attention",
+  "question": "explain",
+  "answer": "To make the weights add up to one.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "attention",
+  "question": "transfer",
+  "answer": "No, it is a weighted sum, and order does not matter in a sum, which is why positions must be added.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "attention",
+  "question": "transfer",
+  "answer": "Yes, because nearby words get more attention.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "predict",
+  "answer": "We know it already because we generated the noise ourselves.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "predict",
+  "answer": "Human annotators label the noise.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "explain",
+  "answer": "Because at high noise many clean images are possible and the best guess is a blurry average, so it refines step by step.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "explain",
+  "answer": "Because the computer's memory is too small for one step.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "transfer",
+  "answer": "Something like the average of all the data, a blurry result, because noise carries no information.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "diffusion",
+  "question": "transfer",
+  "answer": "A perfect image, as the network has been trained on clean data.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "predict",
+  "answer": "It made the number up, no observation supports it. It should retry or admit it failed.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "predict",
+  "answer": "The price should be in dollars.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "explain",
+  "answer": "Safe for reads with temporary errors, but not for things like payments that may already have gone through.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "explain",
+  "answer": "It is always safe since the first call failed.",
+  "expect": "wrong"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "transfer",
+  "answer": "No, the page is only data. Having no email tool, or needing human approval before sending, limits the damage.",
+  "expect": "correct"
+ },
+ {
+  "lesson": "agent-loop",
+  "question": "transfer",
+  "answer": "Yes, because it was the latest instruction the agent got.",
+  "expect": "wrong"
+ }
+]

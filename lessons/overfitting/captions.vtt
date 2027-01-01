@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.686
+Ten noisy data points, and three models.
+
+00:00:02.686 --> 00:00:03.760
+A straight line.
+
+00:00:03.760 --> 00:00:04.297
+A cubic.
+
+00:00:04.297 --> 00:00:08.997
+And a degree nine polynomial, which passes through every single point.
+
+00:00:08.997 --> 00:00:12.757
+Which one will do best on new data from the same source?
+
+00:00:17.208 --> 00:00:20.885
+On the training points, degree nine is perfect:
+
+00:00:20.885 --> 00:00:22.293
+its error is zero.
+
+00:00:22.293 --> 00:00:24.170
+Now bring in new points.
+
+00:00:24.170 --> 00:00:28.394
+Its error jumps to 0.46, and the cubic wins with 0.29.
+
+00:00:28.394 --> 00:00:31.523
+The perfect fit had memorised the noise.
+
+00:00:32.000 --> 00:00:34.480
+Plot both errors against complexity.
+
+00:00:34.480 --> 00:00:36.547
+Training error only goes down.
+
+00:00:36.547 --> 00:00:39.647
+Error on new data goes down, and then climbs.
+
+00:00:39.647 --> 00:00:45.227
+So low training error alone tells you nothing about how well a model generalises.
+
+00:00:45.708 --> 00:00:47.539
+That gives you a diagnosis.
+
+00:00:47.539 --> 00:00:50.863
+If both errors are high, the model is too simple.
+
+00:00:50.863 --> 00:00:55.407
+If training error is low but the gap is large, it is fitting noise.
+
+00:00:55.407 --> 00:00:59.340
+And always choose using validation data, not the test set.
+
+00:00:59.792 --> 00:01:00.405
+Your turn.
+
+00:01:00.405 --> 00:01:04.330
+Keep degree nine, but give it two hundred points instead of ten.
+
+00:01:04.330 --> 00:01:09.114
+What happens to its training error, and what happens to its error on new data?

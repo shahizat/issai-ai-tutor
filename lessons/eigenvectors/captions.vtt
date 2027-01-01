@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.486
+A matrix moves every arrow in the plane.
+
+00:00:02.486 --> 00:00:05.097
+Most arrows end up pointing somewhere new.
+
+00:00:05.097 --> 00:00:07.397
+But a few may stay on their own line.
+
+00:00:07.397 --> 00:00:10.816
+For this matrix, which directions do you think survive?
+
+00:00:15.292 --> 00:00:15.716
+Watch.
+
+00:00:15.716 --> 00:00:18.403
+The grid stretches along one diagonal.
+
+00:00:18.403 --> 00:00:20.948
+Nearly every arrow swings toward it.
+
+00:00:20.948 --> 00:00:22.787
+Only two lines hold still:
+
+00:00:22.787 --> 00:00:24.060
+the two diagonals.
+
+00:00:24.542 --> 00:00:27.081
+The arrow one, one becomes three, three.
+
+00:00:27.081 --> 00:00:29.303
+Same direction, three times longer.
+
+00:00:29.303 --> 00:00:32.351
+The arrow one, minus one does not change at all.
+
+00:00:32.351 --> 00:00:37.811
+These are eigenvectors, and the stretch factors, three and one, are their eigenvalues.
+
+00:00:38.292 --> 00:00:42.551
+To find them without a picture, ask when A v equals lambda v.
+
+00:00:42.551 --> 00:00:44.505
+Move everything to one side.
+
+00:00:44.505 --> 00:00:48.625
+A nonzero v can only solve this if the determinant is zero.
+
+00:00:48.625 --> 00:00:51.348
+That gives lambda equals three, or one.
+
+00:00:51.833 --> 00:00:52.439
+Your turn.
+
+00:00:52.439 --> 00:00:55.225
+This matrix turns the plane by ninety degrees.
+
+00:00:55.225 --> 00:00:57.709
+Does any real arrow stay on its own line?
+
+00:00:57.709 --> 00:01:00.495
+What should the determinant equation tell you?

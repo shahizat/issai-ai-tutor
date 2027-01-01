@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.417
+The cat left the rug because it was hungry.
+
+00:00:02.417 --> 00:00:03.934
+You know what it refers to.
+
+00:00:03.934 --> 00:00:06.463
+A model has to work that out with arithmetic.
+
+00:00:06.463 --> 00:00:10.453
+To represent the word it, which other words should it look at the most?
+
+00:00:14.917 --> 00:00:17.492
+Attention gives each word three vectors.
+
+00:00:17.492 --> 00:00:20.390
+The query says what this word is looking for.
+
+00:00:20.390 --> 00:00:22.450
+The key says what a word offers.
+
+00:00:22.450 --> 00:00:24.447
+The value is what it passes on.
+
+00:00:24.447 --> 00:00:28.954
+Compare one query with every key, and the dot product becomes a score.
+
+00:00:29.417 --> 00:00:31.972
+Say the scores are two, one, and zero.
+
+00:00:31.972 --> 00:00:33.720
+These are made-up numbers.
+
+00:00:33.720 --> 00:00:37.754
+Softmax turns them into positive weights that add up to one.
+
+00:00:37.754 --> 00:00:42.259
+The output is the weighted mix of values, so here it is mostly cat.
+
+00:00:42.750 --> 00:00:44.136
+Now change the scale.
+
+00:00:44.136 --> 00:00:46.380
+Equal scores give an even average.
+
+00:00:46.380 --> 00:00:50.802
+Multiply the scores by ten, and almost everything goes to one word.
+
+00:00:50.802 --> 00:00:58.921
+Vectors with many entries tend to produce large scores, so the formula divides by the square root of the number of entries.
+
+00:00:59.375 --> 00:00:59.986
+Your turn.
+
+00:00:59.986 --> 00:01:03.528
+Remove all position information, and shuffle the sentence.
+
+00:01:03.528 --> 00:01:05.544
+Every word keeps its own vectors.
+
+00:01:05.544 --> 00:01:07.376
+Does the output for it change?
+
+00:01:07.376 --> 00:01:11.407
+And what does that tell you about why transformers need positions?

@@ -1,0 +1,315 @@
+[
+ {
+  "id": "agent-loop",
+  "title": "AI agents: plan, act, observe, recover",
+  "courses": [
+   "SCAI 401"
+  ],
+  "subskills": [
+   "tool use",
+   "planning",
+   "error recovery"
+  ],
+  "aliases": [
+   "agent",
+   "ai agent",
+   "agentic",
+   "tool use",
+   "tool calling",
+   "prompt injection",
+   "react loop",
+   "агент",
+   "ии-агент",
+   "вызов инструментов",
+   "ai агент"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/agent-loop/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/agent-loop/video.mp4"
+ },
+ {
+  "id": "astar-search",
+  "title": "A* search: a hint about the goal",
+  "courses": [
+   "CSCI 390"
+  ],
+  "subskills": [
+   "uninformed & informed (A*) search",
+   "agent data structures & heuristics"
+  ],
+  "aliases": [
+   "a*",
+   "a star",
+   "a-star",
+   "heuristic search",
+   "informed search",
+   "admissible",
+   "эвристический поиск",
+   "алгоритм a*",
+   "эвристика"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/astar-search/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/astar-search/video.mp4"
+ },
+ {
+  "id": "attention",
+  "title": "Attention: a weighted look at every word",
+  "courses": [
+   "CSCI 494",
+   "CSCI 393",
+   "CSCI 496"
+  ],
+  "subskills": [
+   "attention & Transformers",
+   "attention & the transformer family (BERT/GPT)",
+   "transformers for language"
+  ],
+  "aliases": [
+   "attention",
+   "self-attention",
+   "transformer",
+   "query key value",
+   "qkv",
+   "softmax",
+   "positional encoding",
+   "внимание",
+   "трансформер",
+   "механизм внимания",
+   "назар механизмі"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/attention/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/attention/video.mp4"
+ },
+ {
+  "id": "bayes-rule",
+  "title": "Bayes' rule: why base rates matter",
+  "courses": [
+   "MATH 321",
+   "CSCI 390"
+  ],
+  "subskills": [
+   "conditional probability & Bayes",
+   "Bayesian networks & reasoning"
+  ],
+  "aliases": [
+   "bayes",
+   "conditional probability",
+   "base rate",
+   "posterior",
+   "prior",
+   "байес",
+   "условная вероятность",
+   "шартты ықтималдық"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/bayes-rule/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/bayes-rule/video.mp4"
+ },
+ {
+  "id": "convolution",
+  "title": "Convolution: one small detector, everywhere",
+  "courses": [
+   "CSCI 494",
+   "SCAI 305"
+  ],
+  "subskills": [
+   "CNNs",
+   "filtering and enhancement"
+  ],
+  "aliases": [
+   "convolution",
+   "cnn",
+   "kernel",
+   "filter",
+   "feature map",
+   "edge detection",
+   "weight sharing",
+   "свёртка",
+   "свертка",
+   "сверточная сеть",
+   "үйірткі"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/convolution/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/convolution/video.mp4"
+ },
+ {
+  "id": "derivative-limit",
+  "title": "The derivative as a limit",
+  "courses": [
+   "MATH 161"
+  ],
+  "subskills": [
+   "limits & continuity",
+   "differentiation rules"
+  ],
+  "aliases": [
+   "derivative",
+   "limit definition",
+   "tangent slope",
+   "difference quotient",
+   "производная",
+   "предел",
+   "туынды",
+   "шек"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/derivative-limit/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/derivative-limit/video.mp4"
+ },
+ {
+  "id": "diffusion",
+  "title": "Diffusion models: learning to remove noise",
+  "courses": [
+   "CSCI 496"
+  ],
+  "subskills": [
+   "diffusion models",
+   "loss functions for generation"
+  ],
+  "aliases": [
+   "diffusion",
+   "ddpm",
+   "denoising",
+   "noise schedule",
+   "image generation",
+   "диффузионная модель",
+   "диффузия",
+   "диффузиялық модель"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/diffusion/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/diffusion/video.mp4"
+ },
+ {
+  "id": "eigenvectors",
+  "title": "Eigenvectors: directions that survive",
+  "courses": [
+   "MATH 273"
+  ],
+  "subskills": [
+   "eigenvalues, eigenvectors, diagonalization",
+   "linear transformations"
+  ],
+  "aliases": [
+   "eigenvector",
+   "eigenvalue",
+   "diagonalization",
+   "characteristic polynomial",
+   "собственный вектор",
+   "собственное значение",
+   "меншікті вектор",
+   "меншікті мән"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/eigenvectors/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/eigenvectors/video.mp4"
+ },
+ {
+  "id": "gradient-descent",
+  "title": "Gradient descent: choosing the step size",
+  "courses": [
+   "CSCI 494",
+   "CSCI 447"
+  ],
+  "subskills": [
+   "gradient/SGD & optimizers",
+   "logistic regression & loss surfaces"
+  ],
+  "aliases": [
+   "gradient descent",
+   "learning rate",
+   "step size",
+   "sgd",
+   "optimizer",
+   "divergence",
+   "градиентный спуск",
+   "скорость обучения",
+   "градиенттік түсу"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/gradient-descent/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/gradient-descent/video.mp4"
+ },
+ {
+  "id": "hash-tables",
+  "title": "Hash tables: when O(1) breaks",
+  "courses": [
+   "CSCI 152",
+   "CSCI 270"
+  ],
+  "subskills": [
+   "hash tables",
+   "complexity & scalability analysis",
+   "hashing"
+  ],
+  "aliases": [
+   "hash table",
+   "hash map",
+   "hashing",
+   "collision",
+   "load factor",
+   "dictionary",
+   "хеш-таблица",
+   "хеш таблица",
+   "хеш-кесте"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/hash-tables/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/hash-tables/video.mp4"
+ },
+ {
+  "id": "overfitting",
+  "title": "Overfitting: when zero error is bad news",
+  "courses": [
+   "CSCI 447",
+   "CSCI 494",
+   "SCAI 220"
+  ],
+  "subskills": [
+   "bias-variance, overfitting, regularization",
+   "bias-variance trade-off",
+   "model selection for a dataset"
+  ],
+  "aliases": [
+   "overfitting",
+   "underfitting",
+   "generalization",
+   "bias variance",
+   "validation set",
+   "regularization",
+   "переобучение",
+   "недообучение",
+   "артық үйрену"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/overfitting/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/overfitting/video.mp4"
+ },
+ {
+  "id": "pointers",
+  "title": "Pointers: why swap() does nothing",
+  "courses": [
+   "CSCI 151"
+  ],
+  "subskills": [
+   "pointers & memory management",
+   "functions & decomposition"
+  ],
+  "aliases": [
+   "pointer",
+   "pointers in c",
+   "pass by value",
+   "malloc",
+   "address",
+   "segmentation fault",
+   "указатель",
+   "көрсеткіш"
+  ],
+  "review": "pending-faculty-review",
+  "url": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/pointers/README.md",
+  "video": "https://github.com/shahizat/issai-ai-tutor/blob/main/lessons/pointers/video.mp4"
+ }
+]

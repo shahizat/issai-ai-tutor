@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.089
+People say that hash tables have O(1) lookup.
+
+00:00:03.089 --> 00:00:04.256
+Let us break one.
+
+00:00:04.256 --> 00:00:06.521
+Eight buckets, and a simple rule:
+
+00:00:06.521 --> 00:00:08.305
+take the key modulo eight.
+
+00:00:08.305 --> 00:00:09.609
+Here are four keys.
+
+00:00:09.609 --> 00:00:11.051
+Where will they land?
+
+00:00:15.542 --> 00:00:20.559
+Every one of them lands in bucket zero, because they are all multiples of eight.
+
+00:00:20.559 --> 00:00:22.754
+Our table has become a linked list.
+
+00:00:22.754 --> 00:00:25.952
+To find the last key, you walk past all the others.
+
+00:00:26.417 --> 00:00:30.960
+The data did not change, but let us change the rule to modulo seven.
+
+00:00:30.960 --> 00:00:33.165
+Now each key gets its own bucket.
+
+00:00:33.165 --> 00:00:37.574
+A good hash function spreads the patterns that real data contains.
+
+00:00:38.042 --> 00:00:39.620
+Spreading is not enough.
+
+00:00:39.620 --> 00:00:43.567
+With a fixed number of buckets, chains grow as you add keys.
+
+00:00:43.567 --> 00:00:46.395
+The load factor is keys divided by buckets.
+
+00:00:46.395 --> 00:00:50.671
+Good tables grow when it gets too high, which keeps chains short.
+
+00:00:51.125 --> 00:00:51.809
+Your turn.
+
+00:00:51.809 --> 00:00:56.669
+A thousand keys, eight buckets, a perfectly even hash, and no resizing.
+
+00:00:56.669 --> 00:00:58.243
+How long is each chain?
+
+00:00:58.243 --> 00:01:00.707
+And resizing means moving every key.
+
+00:01:00.707 --> 00:01:02.624
+So why is it still worth it?

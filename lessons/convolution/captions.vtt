@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.762
+This tiny image is dark on the left and bright on the right.
+
+00:00:03.762 --> 00:00:06.332
+Next to it is a filter with nine weights.
+
+00:00:06.332 --> 00:00:09.906
+Lay it on the image, multiply each pair, and add them up.
+
+00:00:09.906 --> 00:00:12.414
+What will it give on the flat dark area?
+
+00:00:12.414 --> 00:00:14.357
+And what about across the edge?
+
+00:00:18.833 --> 00:00:20.713
+Slide it over every position.
+
+00:00:20.713 --> 00:00:23.241
+On the flat dark part, the sum is zero.
+
+00:00:23.241 --> 00:00:26.936
+As soon as the window touches the edge, the sum is three.
+
+00:00:26.936 --> 00:00:28.945
+We have built an edge detector.
+
+00:00:29.417 --> 00:00:30.972
+Look at the three cases.
+
+00:00:30.972 --> 00:00:32.332
+Flat dark gives zero.
+
+00:00:32.332 --> 00:00:37.062
+Flat bright also gives zero, because the minus ones cancel the plus ones.
+
+00:00:37.062 --> 00:00:40.756
+Only the change from left to right gives a strong answer.
+
+00:00:40.756 --> 00:00:43.995
+In a trained network, nobody writes these weights.
+
+00:00:43.995 --> 00:00:45.097
+They are learned.
+
+00:00:45.583 --> 00:00:48.132
+Why not connect everything to everything?
+
+00:00:48.132 --> 00:00:51.863
+For this image, that takes more than twelve hundred weights.
+
+00:00:51.863 --> 00:00:56.463
+The filter needs nine, because the same nine are reused at every position.
+
+00:00:56.917 --> 00:00:57.532
+Your turn.
+
+00:00:57.532 --> 00:01:02.082
+Rotate the image, so the edge is now horizontal, and keep the same filter.
+
+00:01:02.082 --> 00:01:03.988
+What does the output look like?
+
+00:01:03.988 --> 00:01:07.370
+And what would you change in order to detect this edge?

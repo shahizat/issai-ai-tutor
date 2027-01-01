@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.119
+Our loss is w².
+
+00:00:01.119 --> 00:00:03.507
+The slope at any point is two w.
+
+00:00:03.507 --> 00:00:06.417
+Gradient descent takes a step downhill:
+
+00:00:06.417 --> 00:00:10.073
+subtract the slope, times a step size called eta.
+
+00:00:10.073 --> 00:00:13.281
+Suppose we pick eta equal to one point one.
+
+00:00:13.281 --> 00:00:15.147
+What happens to the loss?
+
+00:00:19.625 --> 00:00:22.132
+We start at two, where the loss is four.
+
+00:00:22.132 --> 00:00:27.271
+The step is so long that we fly over the minimum and land at minus two point four.
+
+00:00:27.271 --> 00:00:28.337
+The loss went up.
+
+00:00:28.337 --> 00:00:29.778
+The next step is worse.
+
+00:00:29.778 --> 00:00:32.724
+Following the slope downhill made things worse.
+
+00:00:33.208 --> 00:00:34.876
+The algebra shows why.
+
+00:00:34.876 --> 00:00:38.288
+Every step multiplies w by one minus two eta.
+
+00:00:38.288 --> 00:00:41.851
+With a small eta, that factor shrinks w slowly.
+
+00:00:41.851 --> 00:00:44.352
+At one half it hits zero at once.
+
+00:00:44.352 --> 00:00:48.219
+At zero point nine it flips sign but still shrinks.
+
+00:00:48.219 --> 00:00:50.190
+At one point one it grows.
+
+00:00:50.667 --> 00:00:52.820
+Here are three runs side by side.
+
+00:00:52.820 --> 00:00:54.255
+The small step creeps.
+
+00:00:54.255 --> 00:00:59.735
+The middle one lands immediately, which only happens because this bowl is so simple.
+
+00:00:59.735 --> 00:01:01.888
+The large one zigzags its way in.
+
+00:01:02.375 --> 00:01:03.018
+Your turn.
+
+00:01:03.018 --> 00:01:06.685
+Real losses curve more in some directions than in others.
+
+00:01:06.685 --> 00:01:09.322
+Here, one direction is ten times steeper.
+
+00:01:09.322 --> 00:01:15.047
+Which direction limits the step size, and what does that do to progress in the other one?

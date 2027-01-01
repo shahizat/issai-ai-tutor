@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.807
+Here is some structured data:
+
+00:00:01.807 --> 00:00:02.990
+points on a spiral.
+
+00:00:02.990 --> 00:00:07.476
+Add a little random noise, again and again, until nothing is left of it.
+
+00:00:07.476 --> 00:00:09.283
+Destroying structure is easy.
+
+00:00:09.283 --> 00:00:12.523
+But how could a network learn to run this backwards?
+
+00:00:17.000 --> 00:00:18.154
+Here is the trick.
+
+00:00:18.154 --> 00:00:21.872
+Take real data, and add noise that you generated yourself.
+
+00:00:21.872 --> 00:00:24.884
+Ask the network to guess which noise was added.
+
+00:00:24.884 --> 00:00:28.794
+Because you made the noise, you always know the right answer.
+
+00:00:28.794 --> 00:00:30.845
+Training is ordinary regression.
+
+00:00:31.333 --> 00:00:33.622
+To generate, start from pure noise.
+
+00:00:33.622 --> 00:00:37.414
+Estimate the noise, remove a small part of it, and repeat.
+
+00:00:37.414 --> 00:00:39.507
+The structure appears gradually.
+
+00:00:39.507 --> 00:00:42.384
+No single step has to do anything difficult.
+
+00:00:42.875 --> 00:00:44.027
+Why so many steps?
+
+00:00:44.027 --> 00:00:46.395
+Look at the best guess at each stage.
+
+00:00:46.395 --> 00:00:53.243
+When the input is very noisy, many clean answers are possible, so the best guess is a blur near the middle.
+
+00:00:53.243 --> 00:00:55.739
+As the noise drops, the guess sharpens.
+
+00:00:56.208 --> 00:00:56.839
+Your turn.
+
+00:00:56.839 --> 00:01:03.331
+Suppose we skip the small steps, and jump from pure noise to clean data at once, using that best guess.
+
+00:01:03.331 --> 00:01:05.915
+What would the result look like, and why?
