@@ -42,14 +42,19 @@ Students can always say "send the lesson" or "just tell me". The tutor does as t
 
 ## Use it
 
-**With a coding agent** (Claude Code, Kimi Code or any other that reads `SKILL.md`). Install all four together, since they share files:
+**In Claude, Codex or Kimi.** Install once. After that, when you say "I don't know", the tutor sends a hint with a GitHub lesson link and a video link. The videos open in the browser.
 
-```
-git clone https://github.com/shahizat/issai-ai-tutor
-cp -r issai-ai-tutor/skills/issai-* ~/.claude/skills/        # or ~/.kimi-code/skills/
-```
+Download [issai-socratic-tutor.zip](https://github.com/shahizat/issai-ai-tutor/releases/download/skills-v1/issai-socratic-tutor.zip), then:
 
-Then say "teach me Bayes' rule" or "quiz me for the CSCI 152 midterm".
+| App | How to install |
+|---|---|
+| Claude, desktop or web | **Customize > Skills** (or **Plugins**) > **Add** > upload the zip, then turn the skill on ([Claude guide](https://claude.com/docs/skills/how-to)) |
+| Kimi Work, desktop | upload the zip as a skill ([Kimi guide](https://www.kimi.ai/features/skills)) |
+| Codex | unzip into `~/.agents/skills/`, and restart Codex if the skill does not appear ([Codex guide](https://learn.chatgpt.com/docs/build-skills)) |
+| Kimi Code | unzip into `~/.agents/skills/` and start a new session ([Kimi Code guide](https://moonshotai.github.io/kimi-code/en/customization/skills)) |
+| Claude Code | unzip into `~/.claude/skills/` |
+
+Then say "tutor me on MATH 273". For all four skills, clone the repository and copy the `skills/issai-*` folders to the same place. Keep them together, since they share files.
 
 | Skill | For |
 |---|---|
@@ -102,6 +107,8 @@ tools/ tests/     index builder and automatic checks
 GitHub does not play video files in its file view. The **Watch** links open `watch.html` on GitHub Pages, which on a free account needs a public repository. Turn it on in Settings > Pages > Deploy from branch `main`.
 
 If you move or rename the repository, run `python tools/build_index.py --base https://github.com/<owner>/<repo>`.
+
+After you change the tutor skill, publish the package again: `cd skills && zip -r ../issai-socratic-tutor.zip issai-socratic-tutor && gh release upload skills-v1 ../issai-socratic-tutor.zip --clobber`
 
 ## Limits
 
