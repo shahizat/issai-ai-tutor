@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.966
+One vector is (1, 2) and the other is (2, 4).
+
+00:00:02.966 --> 00:00:07.381
+Can you reach every point of the plane by adding multiples of them?
+
+00:00:11.700 --> 00:00:12.626
+Here is a hint.
+
+00:00:12.626 --> 00:00:14.662
+Draw both arrows from the origin.
+
+00:00:14.662 --> 00:00:17.439
+Does the second one give you a new direction?
+
+00:00:20.800 --> 00:00:25.422
+Vectors are independent when none of them can be built from the others.
+
+00:00:25.422 --> 00:00:32.192
+The test: the only combination that gives the zero vector is the one where all the multipliers are zero.
+
+00:00:32.800 --> 00:00:33.654
+For example.
+
+00:00:33.654 --> 00:00:39.062
+(1, 2) and (2, 4) are dependent: 2 times the first minus the second is zero.
+
+00:00:39.062 --> 00:00:43.829
+Turn the second to (2, 1), and together they reach the whole plane.
+
+00:00:44.500 --> 00:00:49.082
+Someone says: Three vectors are independent if no two of them are parallel.
+
+00:00:49.082 --> 00:00:49.876
+Do you agree?
+
+00:00:52.200 --> 00:00:52.823
+Your turn.
+
+00:00:52.823 --> 00:00:55.997
+Can three vectors in the plane ever be independent?

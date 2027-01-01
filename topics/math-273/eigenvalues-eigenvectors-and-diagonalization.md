@@ -6,6 +6,10 @@ MATH 273 Linear Algebra with Applications · [all topics](README.md)
 
 **[Watch the short video](https://shahizat.github.io/issai-ai-tutor/watch.html?v=math-273/eigenvalues-eigenvectors-and-diagonalization)** (with sound and captions) · [download](https://github.com/shahizat/issai-ai-tutor/releases/download/videos-v1/math-273--eigenvalues-eigenvectors-and-diagonalization.mp4)
 
+See the steps: [eigenvalues and eigenvectors](worked-eigenvalues-and-eigenvectors.md)
+
+See the steps: [diagonalize and compute a power](worked-diagonalize-and-compute-a-power.md)
+
 For more depth: [the full animated lesson](../../lessons/eigenvectors/README.md)
 
 <details>

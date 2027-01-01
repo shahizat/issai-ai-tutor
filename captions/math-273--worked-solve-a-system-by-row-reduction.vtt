@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.344
+Solve x + y + z = 6, 2x + 3y + z = 11, and x - y + 2z = 5.
+
+00:00:12.700 --> 00:00:14.139
+Write only the numbers.
+
+00:00:14.139 --> 00:00:18.332
+Each row is one equation, and the last column holds the right side.
+
+00:00:19.500 --> 00:00:21.477
+We want a zero below the first 1.
+
+00:00:21.477 --> 00:00:23.575
+What should we subtract from row 2?
+
+00:00:27.900 --> 00:00:30.642
+Subtract 2 times row 1 from row 2.
+
+00:00:30.642 --> 00:00:31.933
+The 2 becomes 0.
+
+00:00:31.933 --> 00:00:37.820
+Do it to the whole row, including the right side: 11 minus 12 is minus 1.
+
+00:00:39.000 --> 00:00:41.018
+Now subtract row 1 from row 3.
+
+00:00:41.018 --> 00:00:42.968
+The first column is finished.
+
+00:00:44.100 --> 00:00:47.919
+Which row should we use to remove the minus 2, and why not row 1?
+
+00:00:52.300 --> 00:00:53.031
+Use row 2.
+
+00:00:53.031 --> 00:00:56.833
+Row 1 would put a number back into the first column.
+
+00:00:56.833 --> 00:00:58.807
+Add 2 times row 2 to row 3.
+
+00:01:00.000 --> 00:01:04.519
+The matrix is now a staircase, so we can read it from the bottom.
+
+00:01:04.519 --> 00:01:07.369
+The last row says minus z equals minus 3.
+
+00:01:07.369 --> 00:01:08.064
+So z is 3.
+
+00:01:09.200 --> 00:01:12.797
+The middle row says y minus z equals minus 1.
+
+00:01:12.797 --> 00:01:14.875
+With z equal to 3, y is 2.
+
+00:01:16.000 --> 00:01:19.737
+The first row says x plus 2 plus 3 equals 6.
+
+00:01:19.737 --> 00:01:20.587
+So x is 1.
+
+00:01:21.700 --> 00:01:26.749
+Always check in an original equation, and not in the one you used last.
+
+00:01:26.749 --> 00:01:29.451
+Take the third: 1 minus 2 plus 6 is 5.
+
+00:01:29.451 --> 00:01:30.020
+Correct.
+
+00:01:31.200 --> 00:01:32.292
+Your turn.
+
+00:01:32.292 --> 00:01:37.749
+Solve x + 2y = 5 and 3x + 5y = 13 in the same way.

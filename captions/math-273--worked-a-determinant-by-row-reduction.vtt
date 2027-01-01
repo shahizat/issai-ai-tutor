@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.571
+Find the determinant of the matrix with rows (2, 1, 3), (4, 5, 6) and (2, 4, 8).
+
+00:00:09.900 --> 00:00:14.368
+For a triangular matrix, the determinant is the product of the diagonal.
+
+00:00:14.368 --> 00:00:19.457
+So we make the matrix triangular and watch what each step does to the determinant.
+
+00:00:20.600 --> 00:00:24.675
+Does adding a multiple of one row to another row change the determinant?
+
+00:00:29.000 --> 00:00:29.224
+No.
+
+00:00:29.224 --> 00:00:33.249
+It only slants the box, and the volume stays the same.
+
+00:00:33.249 --> 00:00:35.784
+Subtract 2 times row 1 from row 2.
+
+00:00:36.900 --> 00:00:38.820
+Subtract row 1 from row 3.
+
+00:00:40.000 --> 00:00:41.947
+Subtract row 2 from row 3.
+
+00:00:41.947 --> 00:00:43.819
+The matrix is triangular.
+
+00:00:45.000 --> 00:00:48.904
+Multiply the diagonal: 2 times 3 times 5 is 30.
+
+00:00:50.100 --> 00:00:53.918
+Check with the expansion along the first row.
+
+00:00:53.918 --> 00:00:57.736
+2 times 16, minus 1 times 20, plus 3 times 6.
+
+00:00:57.736 --> 00:01:01.215
+That is 32 minus 20 plus 18, which is 30.
+
+00:01:02.400 --> 00:01:06.304
+What would change if you had swapped two rows or doubled one row on the way?
+
+00:01:10.700 --> 00:01:12.224
+A swap changes the sign.
+
+00:01:12.224 --> 00:01:14.701
+Doubling a row doubles the determinant.
+
+00:01:14.701 --> 00:01:19.084
+If you use these steps, keep a note of them and undo them at the end.
+
+00:01:20.200 --> 00:01:21.041
+Your turn.
+
+00:01:21.041 --> 00:01:27.773
+Find the determinant of the matrix with rows (1, 2, 0), (3, 7, 1) and (0, 1, 4).

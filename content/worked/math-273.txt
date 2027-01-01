@@ -1,0 +1,161 @@
+T: Worked example: solve a system by row reduction
+P: row-reduction-and-linear-systems
+Q: Solve x + y + z = 6, 2x + 3y + z = 11, and x - y + 2z = 5.
+S: Write only the numbers. Each row is one equation, and the last column holds the right side. || Write the augmented matrix || [1 1 1 | 6; 2 3 1 | 11; 1 -1 2 | 5]
+W: We want a zero below the first 1. What should we subtract from row 2?
+S: Subtract 2 times row 1 from row 2. The 2 becomes 0. Do it to the whole row, including the right side: 11 minus 12 is minus 1. || R_2 - 2R_1 || [1 1 1 | 6; *0 1 -1 | -1; 1 -1 2 | 5]
+S: Now subtract row 1 from row 3. The first column is finished. || R_3 - R_1 || [1 1 1 | 6; 0 1 -1 | -1; *0 -2 1 | -1]
+W: Which row should we use to remove the minus 2, and why not row 1?
+S: Use row 2. Row 1 would put a number back into the first column. Add 2 times row 2 to row 3. || R_3 + 2R_2 || [1 1 1 | 6; 0 1 -1 | -1; 0 *0 -1 | -3]
+S: The matrix is now a staircase, so we can read it from the bottom. The last row says minus z equals minus 3. So z is 3. || Row 3 || -z = -3 \quad\Rightarrow\quad z = 3
+S: The middle row says y minus z equals minus 1. With z equal to 3, y is 2. || Row 2 || y - 3 = -1 \quad\Rightarrow\quad y = 2
+S: The first row says x plus 2 plus 3 equals 6. So x is 1. || Row 1 || x + 2 + 3 = 6 \quad\Rightarrow\quad x = 1
+S: Always check in an original equation, and not in the one you used last. Take the third: 1 minus 2 plus 6 is 5. Correct. || Check in equation 3 || 1 - 2 + 2\cdot 3 = 5
+N: Solve x + 2y = 5 and 3x + 5y = 13 in the same way.
+R: x = 1, y = 2. Row 2 minus 3 times row 1 gives -y = -2.
+K: M([[1,1,1],[2,3,1],[1,-1,2]])*M([1,2,3])==M([6,11,5]) and M([[1,2],[3,5]])*M([1,2])==M([5,13])
+
+T: Worked example: a system with infinitely many solutions
+P: row-reduction-and-linear-systems
+Q: Find all solutions of x + 2y + z = 4 and 2x + 4y + 3z = 9.
+S: There are three unknowns but only two equations. Write the augmented matrix. || Write the augmented matrix || [1 2 1 | 4; 2 4 3 | 9]
+S: Subtract 2 times row 1 from row 2. Look: both the 2 and the 4 disappear. || R_2 - 2R_1 || [1 2 1 | 4; *0 *0 1 | 1]
+W: Which columns have a pivot, a first non-zero number in a row? Which column has none?
+S: Columns 1 and 3 have pivots. Column 2 has none, so y is free. We may choose it. || Find the free variable || [*1 2 1 | 4; 0 0 *1 | 1]
+S: Clear the number above the second pivot. Subtract row 2 from row 1. || R_1 - R_2 || [1 2 *0 | 3; 0 0 1 | 1]
+S: Call the free variable t. Row 1 says x plus 2t equals 3. Row 2 says z equals 1. || Let y = t || x = 3 - 2t,\quad y = t,\quad z = 1
+S: Split it into a fixed part and a part with t. This is a line in space: a starting point and a direction. || Write it as vectors || [x; y; z] = [3; 0; 1] + t\, [-2; 1; 0]
+W: How could you check infinitely many solutions at once?
+S: Check the two parts. The starting point must solve the system. The direction must give zero in both equations: minus 2 plus 2 is 0, and minus 4 plus 4 is 0. || Check || [1 2 1; 2 4 3] [3; 0; 1] = [4; 9] ,\quad [1 2 1; 2 4 3] [-2; 1; 0] = [0; 0]
+N: Find all solutions of x + 3y - z = 2 and 2x + 6y - z = 7.
+R: z = 3, x = 5 - 3t, y = t. Row 2 minus 2 times row 1 gives z = 3.
+K: M([[1,2,1],[2,4,3]])*M([3-2*t,t,1])==M([4,9]) and simplify(M([[1,3,-1],[2,6,-1]])*M([5-3*t,t,3])-M([2,7]))==zeros(2,1)
+
+T: Worked example: find an inverse
+P: matrix-algebra-and-inverses
+Q: Find the inverse of the matrix with rows (2, 1) and (5, 3).
+S: Put the identity matrix next to A. Row operations that turn A into the identity will turn the identity into the inverse. || Write A next to I || [2 1 | 1 0; 5 3 | 0 1]
+S: We want a 1 in the top left. Dividing by 2 gives fractions. Instead, subtract 2 times row 1 from row 2. || R_2 - 2R_1 || [2 1 | 1 0; *1 1 | -2 1]
+S: Now swap the rows, and the 1 is where we want it. || Swap the rows || [*1 1 | -2 1; 2 1 | 1 0]
+W: What removes the 2 in the second row?
+S: Subtract 2 times row 1 from row 2. On the right, 1 minus minus 4 is 5. Take care with the signs here. || R_2 - 2R_1 || [1 1 | -2 1; *0 -1 | 5 -2]
+S: Multiply row 2 by minus 1. || -1 \cdot R_2 || [1 1 | -2 1; 0 *1 | -5 2]
+S: Subtract row 2 from row 1. The left side is the identity, so the right side is the inverse. || R_1 - R_2 || [1 *0 | 3 -1; 0 1 | -5 2]
+W: How can you be sure without trusting any of these steps?
+S: Multiply. A times its inverse must be the identity. First entry: 6 minus 5 is 1. Next to it: minus 2 plus 2 is 0. It works. || Check || [2 1; 5 3] [3 -1; -5 2] = [1 0; 0 1]
+N: Find the inverse of the matrix with rows (1, 2) and (3, 7), and check it.
+R: Rows (7, -2) and (-3, 1).
+K: M([[2,1],[5,3]])*M([[3,-1],[-5,2]])==eye(2) and M([[1,2],[3,7]]).inv()==M([[7,-2],[-3,1]])
+
+T: Worked example: a determinant by row reduction
+P: determinants
+Q: Find the determinant of the matrix with rows (2, 1, 3), (4, 5, 6) and (2, 4, 8).
+S: For a triangular matrix, the determinant is the product of the diagonal. So we make the matrix triangular and watch what each step does to the determinant. || Start || A = [2 1 3; 4 5 6; 2 4 8]
+W: Does adding a multiple of one row to another row change the determinant?
+S: No. It only slants the box, and the volume stays the same. Subtract 2 times row 1 from row 2. || R_2 - 2R_1,\ \mathrm{same\ determinant} || [2 1 3; *0 3 0; 2 4 8]
+S: Subtract row 1 from row 3. || R_3 - R_1,\ \mathrm{same\ determinant} || [2 1 3; 0 3 0; *0 3 5]
+S: Subtract row 2 from row 3. The matrix is triangular. || R_3 - R_2,\ \mathrm{same\ determinant} || [*2 1 3; 0 *3 0; 0 0 *5]
+S: Multiply the diagonal: 2 times 3 times 5 is 30. || Multiply the diagonal || \det A = 2\cdot 3\cdot 5 = 30
+S: Check with the expansion along the first row. 2 times 16, minus 1 times 20, plus 3 times 6. That is 32 minus 20 plus 18, which is 30. || Check by expansion || 2(40-24) - 1(32-12) + 3(16-10) = 30
+W: What would change if you had swapped two rows or doubled one row on the way?
+S: A swap changes the sign. Doubling a row doubles the determinant. If you use these steps, keep a note of them and undo them at the end. || Remember || \mathrm{swap:}\ \times(-1) \qquad \mathrm{double\ a\ row:}\ \times 2
+N: Find the determinant of the matrix with rows (1, 2, 0), (3, 7, 1) and (0, 1, 4).
+R: 3. Row 2 minus 3 times row 1 gives (0, 1, 1), then row 3 minus row 2 gives (0, 0, 3).
+K: M([[2,1,3],[4,5,6],[2,4,8]]).det()==30 and M([[1,2,0],[3,7,1],[0,1,4]]).det()==3
+
+T: Worked example: bases of the column space and null space
+P: vector-spaces-subspaces-and-basis
+Q: Find a basis of the column space and of the null space of the matrix with rows (1, 2, 1), (2, 4, 3) and (3, 6, 4).
+S: One row reduction answers both questions. Start with the matrix. || Start || A = [1 2 1; 2 4 3; 3 6 4]
+S: Clear the first column: row 2 minus 2 times row 1, and row 3 minus 3 times row 1. || R_2 - 2R_1,\ R_3 - 3R_1 || [1 2 1; *0 0 1; *0 0 1]
+S: Rows 2 and 3 are now equal. Subtract one from the other. Then subtract row 2 from row 1. || R_3 - R_2,\ R_1 - R_2 || [*1 2 0; 0 0 *1; 0 0 0]
+W: The pivots are in columns 1 and 3. Do we take these columns from the reduced matrix or from A?
+S: From A. Row operations change the column space, but they keep the relations between the columns. So columns 1 and 3 of A are a basis. || Basis of the column space || [1; 2; 3] ,\quad [1; 3; 4]
+S: For the null space, solve A x = 0 with the reduced matrix. It says x plus 2y is 0, and z is 0. The variable y is free. || Solve A x = 0 || x = -2y,\quad z = 0
+S: Choose y equal to 1. This one vector is a basis of the null space. || Basis of the null space || [-2; 1; 0]
+S: Check: multiply A by this vector. Each row gives zero, for example minus 2 plus 2 plus 0. || Check || [1 2 1; 2 4 3; 3 6 4] [-2; 1; 0] = [0; 0; 0]
+S: Count the dimensions: 2 for the column space plus 1 for the null space is 3, the number of columns. This is always true. || Rank and nullity || 2 + 1 = 3
+N: Find both bases for the matrix with rows (1, 3) and (2, 6).
+R: Column space: (1, 2). Null space: (-3, 1).
+K: M([[1,2,1],[2,4,3],[3,6,4]]).rref()==(M([[1,2,0],[0,0,1],[0,0,0]]),(0,2)) and M([[1,2,1],[2,4,3],[3,6,4]])*M([-2,1,0])==zeros(3,1) and M([[1,3],[2,6]])*M([-3,1])==zeros(2,1)
+
+T: Worked example: find the matrix of a linear map
+P: linear-transformations
+Q: A linear map T sends (1, 1) to (3, 1) and (1, -1) to (1, 3). Find its matrix.
+S: The columns of the matrix are the images of the standard vectors e1 and e2. But we were given the images of two other vectors. || What we know || T[1; 1] = [3; 1] ,\quad T[1; -1] = [1; 3]
+W: How can you build (1, 0) from (1, 1) and (1, -1)?
+S: Add them and take half. The second parts cancel. || Build the first standard vector || [1; 0] = \frac{1}{2}\, [1; 1] + \frac{1}{2}\, [1; -1]
+S: T is linear, so do the same with the images. Add (3, 1) and (1, 3), and take half. This gives (2, 2). || Use linearity || T[1; 0] = \frac{1}{2}\, [3; 1] + \frac{1}{2}\, [1; 3] = [2; 2]
+S: For (0, 1), subtract and take half. Half of (3, 1) minus (1, 3) is (1, -1). || The second standard vector || T[0; 1] = \frac{1}{2}\, [3; 1] - \frac{1}{2}\, [1; 3] = [1; -1]
+S: Put the two images in the columns. This is the matrix of T. || Put the images in columns || A = [2 1; 2 -1]
+S: Check with what we were given. A times (1, 1) is (3, 1). A times (1, -1) is (1, 3). Both are right. || Check || [2 1; 2 -1] [1; 1] = [3; 1] ,\quad [2 1; 2 -1] [1; -1] = [1; 3]
+W: Would it work if the second given vector were (2, 2)?
+S: No. It is a multiple of the first, so it tells us nothing new. You need the images of a basis. || Needed: a basis || [1; 1] ,\ [2; 2] \quad\mathrm{are\ dependent}
+N: A linear map sends (1, 0) to (1, 2) and (1, 1) to (4, 2). Find its matrix.
+R: Rows (1, 3) and (2, 0). The image of (0, 1) is (4, 2) minus (1, 2), which is (3, 0).
+K: M([[2,1],[2,-1]])*M([[1,1],[1,-1]])==M([[3,1],[1,3]]) and M([[1,3],[2,0]])*M([[1,1],[0,1]])==M([[1,4],[2,2]])
+
+T: Worked example: Gram-Schmidt with three vectors
+P: orthogonality-and-gram-schmidt
+Q: Make an orthogonal basis from (1, 1, 0), (2, 0, 1) and (2, 2, 3).
+S: Keep the first vector as it is. || First vector || u_1 = [1; 1; 0]
+S: How much of the second vector lies along the first? The dot product is 2, and u1 with itself is also 2. So the factor is 1. || Part of the second vector along the first || \frac{v_2\cdot u_1}{u_1\cdot u_1} = \frac{2}{2} = 1
+S: Subtract that part. What remains is the second direction. || Subtract it || u_2 = [2; 0; 1] - 1\cdot [1; 1; 0] = [1; -1; 1]
+W: Before you go on: how do you check that u1 and u2 are perpendicular?
+S: Take the dot product: 1 minus 1 plus 0 is 0. Check this at each step, because an error here spoils everything that follows. || Check || u_1\cdot u_2 = 1 - 1 + 0 = 0
+S: The third vector has a part along both. Along u1 the factor is 4 over 2, which is 2. Along u2 it is 3 over 3, which is 1. || Third vector: two parts || \frac{v_3\cdot u_1}{u_1\cdot u_1} = \frac{4}{2} = 2 ,\quad \frac{v_3\cdot u_2}{u_2\cdot u_2} = \frac{3}{3} = 1
+S: Subtract both parts. This gives (-1, 1, 2). || Subtract both || u_3 = [2; 2; 3] - 2\, [1; 1; 0] - 1\cdot [1; -1; 1] = [-1; 1; 2]
+S: Check against both earlier vectors. Both dot products are zero. || Check || u_3\cdot u_1 = -1 + 1 = 0 ,\quad u_3\cdot u_2 = -1 - 1 + 2 = 0
+S: If you need an orthonormal basis, divide each vector by its length. Do this at the end, so that you do not carry square roots through the work. || Lengths || \|u_1\| = \sqrt{2} ,\quad \|u_2\| = \sqrt{3} ,\quad \|u_3\| = \sqrt{6}
+N: Make an orthogonal pair from (1, 2, 2) and (3, 3, 0).
+R: (1, 2, 2) and (2, 1, -2). The factor is 9/9 = 1.
+K: M([2,0,1])-M([1,1,0])==M([1,-1,1]) and M([2,2,3])-2*M([1,1,0])-M([1,-1,1])==M([-1,1,2]) and M([-1,1,2]).dot(M([1,1,0]))==0 and M([-1,1,2]).dot(M([1,-1,1]))==0 and M([1,-1,1]).dot(M([1,1,0]))==0 and M([3,3,0]).dot(M([1,2,2]))==9 and M([2,1,-2]).dot(M([1,2,2]))==0
+
+T: Worked example: eigenvalues and eigenvectors
+P: eigenvalues-eigenvectors-and-diagonalization
+Q: Find the eigenvalues and eigenvectors of the matrix with rows (4, 1) and (2, 3).
+S: We look for a number lambda and a vector v that is not zero, so that A v equals lambda v. Move everything to one side. || Set up || A v = \lambda v \quad\Rightarrow\quad (A - \lambda I)\,v = 0
+W: If a vector that is not zero is sent to zero, what must the determinant of that matrix be?
+S: It must be 0, because the matrix flattens a direction. This gives an equation for lambda. || The determinant must be zero || \det [4-\lambda 1; 2 3-\lambda] = 0
+S: Multiply out: 4 minus lambda times 3 minus lambda, minus 2. That is lambda squared minus 7 lambda plus 10. It factors, so lambda is 5 or 2. || Solve for \lambda || \lambda^2 - 7\lambda + 10 = (\lambda-5)(\lambda-2) = 0
+S: Take lambda equal to 5. Subtract 5 on the diagonal. Both rows say the same thing: x equals y. || \lambda = 5 || [-1 1; 2 -2] [x; y] = [0; 0] \quad\Rightarrow\quad v = [1; 1]
+S: Take lambda equal to 2. Both rows say 2x plus y equals 0. So one eigenvector is (1, -2). || \lambda = 2 || [2 1; 2 1] [x; y] = [0; 0] \quad\Rightarrow\quad v = [1; -2]
+W: The two rows were multiples of each other both times. Is this luck?
+S: No. We chose lambda to make the determinant 0. If you find only the zero vector, then lambda is wrong. || A useful warning || \mathrm{only}\ v = 0 \quad\Rightarrow\quad \mathrm{check}\ \lambda
+S: Check by multiplying. A times (1, 1) is (5, 5), and A times (1, -2) is (2, -4). Also, 5 plus 2 is 7, the sum of the diagonal. || Check || [4 1; 2 3] [1; 1] = 5\, [1; 1] ,\quad [4 1; 2 3] [1; -2] = 2\, [1; -2]
+N: Find the eigenvalues and eigenvectors of the matrix with rows (3, 1) and (0, 2).
+R: 3 with (1, 0), and 2 with (1, -1).
+K: M([[4,1],[2,3]]).eigenvals()=={5:1,2:1} and M([[4,1],[2,3]])*M([1,-2])==2*M([1,-2]) and M([[4,1],[2,3]])*M([1,1])==5*M([1,1]) and M([[3,1],[0,2]])*M([1,-1])==2*M([1,-1]) and M([[3,1],[0,2]])*M([1,0])==3*M([1,0])
+
+T: Worked example: diagonalize and compute a power
+P: eigenvalues-eigenvectors-and-diagonalization
+Q: Let A have rows (4, 1) and (2, 3). Diagonalize A, and use this to find A to the power 3.
+S: From the eigenvalue example we know: 5 with eigenvector (1, 1), and 2 with eigenvector (1, -2). || What we know || \lambda = 5:\ [1; 1] \qquad \lambda = 2:\ [1; -2]
+S: Put the eigenvectors in the columns of P, and the eigenvalues on the diagonal of D. || Build P and D || P = [1 1; 1 -2] ,\quad D = [5 0; 0 2]
+W: May you write the 2 first and the 5 second in D?
+S: Yes, but then you must swap the columns of P too. The order in both must match. Next, find the inverse of P. Its determinant is minus 3. || The inverse of P || P^{-1} = \frac{1}{3}\, [2 1; 1 -1]
+S: Now the power. In the middle, each P inverse meets a P, and they cancel. Only the outer ones remain. || Why powers are easy || A^3 = P D P^{-1}\, P D P^{-1}\, P D P^{-1} = P D^3 P^{-1}
+S: The power of a diagonal matrix is easy: 5 to the power 3 is 125, and 2 to the power 3 is 8. || Power of D || D^3 = [125 0; 0 8]
+S: Multiply P by D to the power 3. This scales the columns of P by 125 and by 8. || Multiply from the left || P D^3 = [125 8; 125 -16]
+S: Multiply by the inverse and divide by 3. For the first entry: 250 plus 8 is 258, and a third of it is 86. || Finish || A^3 = \frac{1}{3}\, [125 8; 125 -16] [2 1; 1 -1] = [86 39; 78 47]
+W: For the third power, direct multiplication is just as fast. When does this method win?
+S: For high powers. The power 100 needs the same few steps, only with 5 to the 100 and 2 to the 100. A quick check: the diagonal 86 plus 47 is 133, which is 125 plus 8. || Check the trace || 86 + 47 = 133 = 5^3 + 2^3
+N: Let A have rows (3, 1) and (0, 2). Use its eigenvectors (1, 0) and (1, -1) to find A to the power 4.
+R: Rows (81, 65) and (0, 16).
+K: M([[4,1],[2,3]])**3==M([[86,39],[78,47]]) and M([[1,1],[1,-2]]).inv()==M([[2,1],[1,-1]])/3 and M([[1,1],[1,-2]])*M([[125,0],[0,8]])==M([[125,8],[125,-16]]) and M([[3,1],[0,2]])**4==M([[81,65],[0,16]])
+
+T: Worked example: classify a quadratic form
+P: quadratic-forms
+Q: Is 2x^2 + 4xy + 5y^2 a bowl, a dome or a saddle? Find its main directions.
+S: First find the symmetric matrix. The numbers with x squared and y squared go on the diagonal. || The diagonal || q = 2x^2 + 4xy + 5y^2 \quad\Rightarrow\quad [2 ?; ? 5]
+W: The term 4xy has to appear in two places. What goes in each?
+S: Half of it, so 2 in each place. When you multiply out, x times y appears twice, and 2 plus 2 is 4. || Split the mixed term || A = [2 *2; *2 5]
+S: Find the eigenvalues. The sum of the diagonal is 7, and the determinant is 10 minus 4, which is 6. || Eigenvalues || \lambda^2 - 7\lambda + 6 = (\lambda-1)(\lambda-6) = 0
+S: The eigenvalues are 1 and 6. Both are positive, so the form is positive everywhere except at the origin. It is a bowl. || Read the signs || \lambda = 1,\ 6 \quad\Rightarrow\quad \mathrm{bowl}
+S: The main directions are the eigenvectors. For 1, the equation x plus 2y equals 0 gives (2, -1). For 6, we get (1, 2). They are perpendicular. For a symmetric matrix, eigenvectors of different eigenvalues always are. || Main directions || \lambda = 1:\ [2; -1] \qquad \lambda = 6:\ [1; 2]
+W: In which of the two directions is the bowl steeper?
+S: Along (1, 2), because 6 is the larger eigenvalue. || Compare || \mathrm{flat:}\ [2; -1] \qquad \mathrm{steep:}\ [1; 2]
+S: Check with numbers. Both vectors have length squared 5. At (2, -1) the form is 8 minus 8 plus 5, which is 5: 1 times 5. At (1, 2) it is 2 plus 8 plus 20, which is 30: 6 times 5. || Check || q(2,-1) = 5 = 1\cdot 5 ,\quad q(1,2) = 30 = 6\cdot 5
+N: Classify the form x^2 + 6xy + y^2.
+R: A saddle. The matrix has rows (1, 3) and (3, 1), with eigenvalues 4 and -2.
+K: M([[2,2],[2,5]]).eigenvals()=={1:1,6:1} and M([[2,2],[2,5]])*M([2,-1])==M([2,-1]) and M([[2,2],[2,5]])*M([1,2])==6*M([1,2]) and M([[1,3],[3,1]]).eigenvals()=={4:1,-2:1}

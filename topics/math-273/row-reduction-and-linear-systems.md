@@ -6,6 +6,10 @@ MATH 273 Linear Algebra with Applications · [all topics](README.md)
 
 **[Watch the short video](https://shahizat.github.io/issai-ai-tutor/watch.html?v=math-273/row-reduction-and-linear-systems)** (with sound and captions) · [download](https://github.com/shahizat/issai-ai-tutor/releases/download/videos-v1/math-273--row-reduction-and-linear-systems.mp4)
 
+See the steps: [solve a system by row reduction](worked-solve-a-system-by-row-reduction.md)
+
+See the steps: [a system with infinitely many solutions](worked-a-system-with-infinitely-many-solutions.md)
+
 <details>
 <summary>I have an answer, or I am stuck: show one hint</summary>
 

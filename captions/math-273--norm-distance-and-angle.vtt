@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.115
+You double a vector.
+
+00:00:01.115 --> 00:00:05.461
+What happens to its length, and what happens to its angle with another vector?
+
+00:00:09.800 --> 00:00:10.785
+Here is a hint.
+
+00:00:10.785 --> 00:00:13.083
+Draw the arrow (3, 4), then (6, 8).
+
+00:00:13.083 --> 00:00:15.709
+What is different, and what is the same?
+
+00:00:19.100 --> 00:00:22.743
+The norm is the length of a vector, found with Pythagoras.
+
+00:00:22.743 --> 00:00:26.763
+The distance between two points is the norm of their difference.
+
+00:00:26.763 --> 00:00:31.473
+Divide the dot product by both lengths and you get the cosine of the angle.
+
+00:00:32.100 --> 00:00:33.122
+For example.
+
+00:00:33.122 --> 00:00:35.762
+The vector (3, 4) has length 5.
+
+00:00:35.762 --> 00:00:42.745
+Divide it by 5, and you get (0.6, 0.8), which has the same direction and length 1.
+
+00:00:43.400 --> 00:00:49.842
+Someone says: If the dot product of two vectors is large, they point in almost the same direction.
+
+00:00:49.842 --> 00:00:50.696
+Do you agree?
+
+00:00:53.000 --> 00:00:53.662
+Your turn.
+
+00:00:53.662 --> 00:00:59.288
+Search engines often compare texts by the angle between vectors, not by the distance.
+
+00:00:59.288 --> 00:01:03.987
+Why could this be better for a short and a long text on the same topic?

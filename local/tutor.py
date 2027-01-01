@@ -31,7 +31,8 @@ def topics():
         head, *parts = re.split(r"^## ", p.read_text("utf-8"), flags=re.M); course = re.search(r"notes: (\w+ \d+)", head)[1]
         for part in parts:
             url, watch = re.search(r"\[topic page\]\((.*?)\) · \[video\]\((.*?)\)", part).groups(); f = dict(re.findall(r"^\*\*(.*?):\*\* (.*)$", part, re.M))
-            out.append({"id": watch.split("?v=")[1], "title": part.split("\n")[0], "courses": [course], "aliases": [], "url": url, "watch": watch, "fields": f})
+            out.append({"id": watch.split("?v=")[1], "title": part.split("\n")[0], "courses": [course], "aliases": [], "url": url, "watch": watch, "fields": f,
+                        "worked": re.findall(r"^\*\*Worked example:\*\* \[(.+?)\]\((\S+?)\) · \[video\]\((\S+?)\)", part, re.M)})
     return out
 
 
@@ -157,7 +158,10 @@ class Tutor:
             if offline.exists(): self.out(f"  Offline: {offline}")
             self.say("Try the hint first. If you open the lesson, come back and answer in your own words: " + q["ask"])
         elif rung == HINT2: self.say(q["hints"][1])
-        elif rung == WORKED: self.say("Here is a similar case with one gap. " + self.worked)
+        elif rung == WORKED:
+            self.say("Here is a similar case with one gap. " + self.worked)
+            for title, page, video in self.lesson.get("worked", []):
+                self.out(f"  Worked example: {title}\n  Steps:  {page}\n  Video:  {video}")
 
     def question(self, q, retest=False):
         self.say(("Once more, from memory. " if retest else "") + q["ask"])

@@ -104,6 +104,9 @@ When tutoring across several courses, render one line per course instead of per 
 - When they say "I don't know": send one Socratic hint, the link to the Markdown lesson and
   the link to the video, all in one message. End with one question to answer. Then wait.
   Never send a bare link.
+- When they are still stuck on a calculation (step 4), send the **Worked example** page and video
+  from `topic-notes/`, if there is one. Afterwards give the **Practice problem**, and keep the
+  **Practice answer** to yourself until they have tried.
 - **Never invent or guess a link.** Copy it from `topic-notes/` or `lesson-index.md`. If
   neither has a lesson for the topic, say so in
   half a sentence, teach it directly, and add the topic to the "missing lessons" line of

@@ -6,6 +6,8 @@ MATH 273 Linear Algebra with Applications · [all topics](README.md)
 
 **[Watch the short video](https://shahizat.github.io/issai-ai-tutor/watch.html?v=math-273/orthogonality-and-gram-schmidt)** (with sound and captions) · [download](https://github.com/shahizat/issai-ai-tutor/releases/download/videos-v1/math-273--orthogonality-and-gram-schmidt.mp4)
 
+See the steps: [Gram-Schmidt with three vectors](worked-gram-schmidt-with-three-vectors.md)
+
 <details>
 <summary>I have an answer, or I am stuck: show one hint</summary>
 

@@ -1,7 +1,7 @@
 """python -m unittest discover tests   (no dependencies; the C lab needs cc)"""
 import json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "local"), str(ROOT / "tools")]
-import build_index, tutor
+import build_index, build_topics, tutor
 
 PAGES = sorted(ROOT.glob("lessons/*/README.md")); ITEMS = tutor.lessons()
 
@@ -87,6 +87,20 @@ class Ladder(unittest.TestCase):
             self.assertTrue((ROOT / f"topics/{t['id']}.md").exists()); self.assertTrue((ROOT / f"captions/{t['id'].replace('/', '--')}.vtt").exists(), t["id"]); tutor.topic_notes(t["fields"])
         for q, want in {"help with determinants": "determinants", "what is a basis": "vector-spaces-subspaces-and-basis", "gram-schmidt": "orthogonality-and-gram-schmidt", "quantum gravity": None}.items():
             m = tutor.match_topic(q, T); self.assertEqual(m and m["id"].split("/")[1], want, q)
+
+    def test_worked_examples(self):
+        sent = [w for t in tutor.topics() for w in t["worked"]]; ids = [w["id"] for w in build_topics.load_worked()]
+        self.assertEqual(sorted(w[2].split("?v=")[1] for w in sent), sorted(ids))
+        for i in ids: self.assertTrue((ROOT / f"topics/{i}.md").exists() and (ROOT / f"captions/{i.replace('/', '--')}.vtt").exists(), i)
+        said = []; t = next(t for t in tutor.topics() if len(t["worked"]) == 2); s = tutor.Tutor(None, t, None, said.append); s.help(s.qs[0], tutor.WORKED)
+        for w in t["worked"]: self.assertIn(w[1], "\n".join(said)); self.assertIn(w[2], "\n".join(said))
+
+    def test_worked_math(self):
+        """Recompute the results of every worked example and practice problem."""
+        try: import sympy
+        except ImportError: self.skipTest("sympy is not installed")
+        names = {**vars(sympy), "M": sympy.Matrix, "t": sympy.Symbol("t")}
+        for w in build_topics.load_worked(): self.assertTrue(eval(w["K"], names), w["T"])
 
 
 if __name__ == "__main__": unittest.main()

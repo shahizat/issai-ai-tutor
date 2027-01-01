@@ -6,6 +6,8 @@ MATH 273 Linear Algebra with Applications · [all topics](README.md)
 
 **[Watch the short video](https://shahizat.github.io/issai-ai-tutor/watch.html?v=math-273/linear-transformations)** (with sound and captions) · [download](https://github.com/shahizat/issai-ai-tutor/releases/download/videos-v1/math-273--linear-transformations.mp4)
 
+See the steps: [find the matrix of a linear map](worked-find-the-matrix-of-a-linear-map.md)
+
 <details>
 <summary>I have an answer, or I am stuck: show one hint</summary>
 

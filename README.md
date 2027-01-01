@@ -23,9 +23,9 @@ AI skills and short video lessons for the **BSc in Artificial Intelligence** at 
 
 ## Short videos for a whole course
 
-[MATH 273 Linear Algebra with Applications](topics/math-273/README.md) is the first course with a page and a narrated video of about one minute for **every** topic. The videos are simpler than the animated lessons above: question, hint, key idea, example, common trap, open question. They are stored in [GitHub Releases](https://github.com/shahizat/issai-ai-tutor/releases/tag/videos-v1). The other courses follow after this one is checked.
+[MATH 273 Linear Algebra with Applications](topics/math-273/README.md) is the first course with a page and a narrated video of about one minute for **every** topic. The videos are simpler than the animated lessons above: question, hint, key idea, example, common trap, open question. They are stored in [GitHub Releases](https://github.com/shahizat/issai-ai-tutor/releases/tag/videos-v1). The course also has ten **worked examples**: full calculations, line by line, with pauses to think. The tutor sends one when a student is still stuck on a calculation. The other courses follow after this one is checked.
 
-To change one, edit `content/math-273.txt`, delete the old mp4 in `videos/`, and run `python tools/build_topics.py && python video/topics.py math-273`. Then upload it with `gh release upload videos-v1 videos/<file>.mp4 --clobber`.
+To change one, edit `content/math-273.txt` (or `content/worked/math-273.txt` for a worked example), delete the old mp4 in `videos/`, and run `python tools/build_topics.py && python video/topics.py math-273`. Then upload it with `gh release upload videos-v1 videos/<file>.mp4 --clobber`.
 
 ## What happens when a student is stuck
 

@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.144
+Find the eigenvalues and eigenvectors of the matrix with rows (4, 1) and (2, 3).
+
+00:00:09.500 --> 00:00:15.164
+We look for a number lambda and a vector v that is not zero, so that A v equals lambda v.
+
+00:00:15.164 --> 00:00:16.945
+Move everything to one side.
+
+00:00:18.100 --> 00:00:23.519
+If a vector that is not zero is sent to zero, what must the determinant of that matrix be?
+
+00:00:27.900 --> 00:00:31.408
+It must be 0, because the matrix flattens a direction.
+
+00:00:31.408 --> 00:00:33.617
+This gives an equation for lambda.
+
+00:00:34.800 --> 00:00:39.476
+Multiply out: 4 minus lambda times 3 minus lambda, minus 2.
+
+00:00:39.476 --> 00:00:43.122
+That is lambda squared minus 7 lambda plus 10.
+
+00:00:43.122 --> 00:00:45.659
+It factors, so lambda is 5 or 2.
+
+00:00:46.800 --> 00:00:48.649
+Take lambda equal to 5.
+
+00:00:48.649 --> 00:00:50.821
+Subtract 5 on the diagonal.
+
+00:00:50.821 --> 00:00:54.117
+Both rows say the same thing: x equals y.
+
+00:00:55.300 --> 00:00:57.411
+Take lambda equal to 2.
+
+00:00:57.411 --> 00:01:00.440
+Both rows say 2x plus y equals 0.
+
+00:01:00.440 --> 00:01:03.193
+So one eigenvector is (1, -2).
+
+00:01:04.300 --> 00:01:07.435
+The two rows were multiples of each other both times.
+
+00:01:07.435 --> 00:01:08.204
+Is this luck?
+
+00:01:12.600 --> 00:01:12.802
+No.
+
+00:01:12.802 --> 00:01:15.624
+We chose lambda to make the determinant 0.
+
+00:01:15.624 --> 00:01:19.320
+If you find only the zero vector, then lambda is wrong.
+
+00:01:20.500 --> 00:01:22.467
+Check by multiplying.
+
+00:01:22.467 --> 00:01:27.805
+A times (1, 1) is (5, 5), and A times (1, -2) is (2, -4).
+
+00:01:27.805 --> 00:01:32.020
+Also, 5 plus 2 is 7, the sum of the diagonal.
+
+00:01:33.200 --> 00:01:33.968
+Your turn.
+
+00:01:33.968 --> 00:01:40.112
+Find the eigenvalues and eigenvectors of the matrix with rows (3, 1) and (0, 2).

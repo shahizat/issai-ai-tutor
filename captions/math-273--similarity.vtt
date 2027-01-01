@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.479
+Two people describe the same linear map, but each uses a different basis.
+
+00:00:04.479 --> 00:00:06.197
+They get different matrices.
+
+00:00:06.197 --> 00:00:08.896
+What should the two matrices have in common?
+
+00:00:13.200 --> 00:00:14.109
+Here is a hint.
+
+00:00:14.109 --> 00:00:18.533
+Does the amount by which the map scales areas depend on who describes it?
+
+00:00:21.900 --> 00:00:26.495
+Two matrices are similar when they describe the same map in different bases.
+
+00:00:26.495 --> 00:00:32.119
+Read the formula from right to left: change to the other coordinates, act there, change back.
+
+00:00:32.800 --> 00:00:33.702
+For example.
+
+00:00:33.702 --> 00:00:41.070
+The matrix with rows (2, 1) and (1, 2) stretches one diagonal by 3 and leaves the other unchanged.
+
+00:00:41.070 --> 00:00:46.709
+Along those two axes it is simply the diagonal matrix with entries 3 and 1.
+
+00:00:47.400 --> 00:00:52.044
+Someone says: Two matrices with the same eigenvalues are always similar.
+
+00:00:52.044 --> 00:00:52.883
+Do you agree?
+
+00:00:55.200 --> 00:00:55.959
+Your turn.
+
+00:00:55.959 --> 00:01:02.558
+The matrix with rows (1, 1) and (0, 1) has the same eigenvalues as the identity matrix.
+
+00:01:02.558 --> 00:01:04.075
+Are the two similar?

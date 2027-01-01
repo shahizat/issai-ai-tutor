@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.125
+Find all solutions of x + 2y + z = 4 and 2x + 4y + 3z = 9.
+
+00:00:10.500 --> 00:00:13.586
+There are three unknowns but only two equations.
+
+00:00:13.586 --> 00:00:15.321
+Write the augmented matrix.
+
+00:00:16.500 --> 00:00:19.074
+Subtract 2 times row 1 from row 2.
+
+00:00:19.074 --> 00:00:21.876
+Look: both the 2 and the 4 disappear.
+
+00:00:23.000 --> 00:00:26.841
+Which columns have a pivot, a first non-zero number in a row?
+
+00:00:26.841 --> 00:00:28.227
+Which column has none?
+
+00:00:32.600 --> 00:00:34.563
+Columns 1 and 3 have pivots.
+
+00:00:34.563 --> 00:00:36.806
+Column 2 has none, so y is free.
+
+00:00:36.806 --> 00:00:37.997
+We may choose it.
+
+00:00:39.100 --> 00:00:41.751
+Clear the number above the second pivot.
+
+00:00:41.751 --> 00:00:43.473
+Subtract row 2 from row 1.
+
+00:00:44.600 --> 00:00:46.754
+Call the free variable t.
+
+00:00:46.754 --> 00:00:49.339
+Row 1 says x plus 2t equals 3.
+
+00:00:49.339 --> 00:00:51.235
+Row 2 says z equals 1.
+
+00:00:52.400 --> 00:00:55.196
+Split it into a fixed part and a part with t.
+
+00:00:55.196 --> 00:00:58.800
+This is a line in space: a starting point and a direction.
+
+00:01:00.000 --> 00:01:02.901
+How could you check infinitely many solutions at once?
+
+00:01:07.300 --> 00:01:08.752
+Check the two parts.
+
+00:01:08.752 --> 00:01:11.728
+The starting point must solve the system.
+
+00:01:11.728 --> 00:01:18.479
+The direction must give zero in both equations: minus 2 plus 2 is 0, and minus 4 plus 4 is 0.
+
+00:01:19.600 --> 00:01:20.829
+Your turn.
+
+00:01:20.829 --> 00:01:27.835
+Find all solutions of x + 3y - z = 2 and 2x + 6y - z = 7.

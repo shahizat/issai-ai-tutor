@@ -6,6 +6,8 @@ MATH 273 Linear Algebra with Applications · [all topics](README.md)
 
 **[Watch the short video](https://shahizat.github.io/issai-ai-tutor/watch.html?v=math-273/quadratic-forms)** (with sound and captions) · [download](https://github.com/shahizat/issai-ai-tutor/releases/download/videos-v1/math-273--quadratic-forms.mp4)
 
+See the steps: [classify a quadratic form](worked-classify-a-quadratic-form.md)
+
 <details>
 <summary>I have an answer, or I am stuck: show one hint</summary>
 

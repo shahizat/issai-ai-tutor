@@ -10,4 +10,5 @@ jobs:
         with: { python-version: "3.12" }
       - run: python tools/build_index.py --check
       - run: python tools/build_topics.py --check
+      - run: pip install sympy
       - run: python -m unittest discover tests -v

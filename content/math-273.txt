@@ -44,6 +44,28 @@ N: Two different bases of the same space: can they have different numbers of vec
 R: No. Every basis of a space has the same number of vectors. That number is the dimension.
 V: pair: y = x : subspace | y = x + 1 : not a subspace
 
+T: Linear independence
+Q: One vector is (1, 2) and the other is (2, 4). Can you reach every point of the plane by adding multiples of them?
+A: No. The second is twice the first, so all combinations stay on one line. The vectors are dependent.
+H: Draw both arrows from the origin. Does the second one give you a new direction?
+K: Vectors are independent when none of them can be built from the others. The test: the only combination that gives the zero vector is the one where all the multipliers are zero.
+E: (1, 2) and (2, 4) are dependent: 2 times the first minus the second is zero. Turn the second to (2, 1), and together they reach the whole plane.
+X: Three vectors are independent if no two of them are parallel.
+N: Can three vectors in the plane ever be independent?
+R: No. Two independent vectors already reach the whole plane, so the third is a combination of them. At most n vectors can be independent in n dimensions.
+V: math: c_1v_1+c_2v_2=0\ \Rightarrow\ c_1=c_2=0
+
+T: Change of coordinates
+Q: A point has coordinates (1, 3) on normal graph paper. You turn and stretch the grid, but the point stays where it is. Do its coordinates change?
+A: Yes. Coordinates say how many steps to take along each basis vector. With new basis vectors, the same point needs other numbers of steps.
+H: A distance is 2 metres or 200 centimetres. What changed, and what did not?
+K: A vector is an object, and its coordinates are a description that depends on the basis. Put the basis vectors in the columns of P. Then P turns new coordinates into standard ones, and the inverse of P goes back.
+E: Take the basis (1, 1) and (-1, 1). The point (1, 3) is 2 steps along the first and 1 step along the second. Its new coordinates are (2, 1).
+X: The coordinates of a vector are the vector itself.
+N: What are the coordinates of the first basis vector in its own basis?
+R: (1, 0). It takes one step along itself and none along the other, in any basis.
+V: math: x=P\,[x]_B,\quad [x]_B=P^{-1}x
+
 T: Linear transformations
 Q: You know where a linear map sends (1, 0) and (0, 1). Can you find where it sends (3, 2)?
 A: Yes. It is 3 times the first image plus 2 times the second, because a linear map keeps sums and multiples.
@@ -54,6 +76,17 @@ X: Any function whose graph is a straight line is a linear map.
 N: Is moving every point one unit to the right a linear map?
 R: No. It moves the origin, and a linear map must send zero to zero. It is an affine map.
 V: math: T(3e_1+2e_2)=3\,T(e_1)+2\,T(e_2)
+
+T: Norm, distance and angle
+Q: You double a vector. What happens to its length, and what happens to its angle with another vector?
+A: The length doubles and the angle stays the same. Scaling by a positive number changes only the length.
+H: Draw the arrow (3, 4), then (6, 8). What is different, and what is the same?
+K: The norm is the length of a vector, found with Pythagoras. The distance between two points is the norm of their difference. Divide the dot product by both lengths and you get the cosine of the angle.
+E: The vector (3, 4) has length 5. Divide it by 5, and you get (0.6, 0.8), which has the same direction and length 1.
+X: If the dot product of two vectors is large, they point in almost the same direction.
+N: Search engines often compare texts by the angle between vectors, not by the distance. Why could this be better for a short and a long text on the same topic?
+R: A longer text gives a longer vector, so the distance is large although the direction, the mix of words, is similar. The angle ignores length.
+V: math: \|v\|=\sqrt{v\cdot v},\quad \cos\theta=\frac{u\cdot v}{\|u\|\,\|v\|}
 
 T: Orthogonality and Gram-Schmidt
 Q: Two vectors point in almost the same direction. How can you get two perpendicular vectors that span the same plane?
@@ -77,6 +110,17 @@ N: Which real 2 by 2 matrix has no real eigenvectors, and why can you see it wit
 R: A rotation by 90 degrees, or any angle other than 0 or 180. Every direction is turned, so none keeps its line.
 L: eigenvectors
 V: math: A=PDP^{-1},\quad A^k=PD^kP^{-1}
+
+T: Similarity
+Q: Two people describe the same linear map, but each uses a different basis. They get different matrices. What should the two matrices have in common?
+A: Everything that belongs to the map itself: the eigenvalues, the determinant, the trace and the rank.
+H: Does the amount by which the map scales areas depend on who describes it?
+K: Two matrices are similar when they describe the same map in different bases. Read the formula from right to left: change to the other coordinates, act there, change back.
+E: The matrix with rows (2, 1) and (1, 2) stretches one diagonal by 3 and leaves the other unchanged. Along those two axes it is simply the diagonal matrix with entries 3 and 1.
+X: Two matrices with the same eigenvalues are always similar.
+N: The matrix with rows (1, 1) and (0, 1) has the same eigenvalues as the identity matrix. Are the two similar?
+R: No. P inverse times I times P is always I, so the identity is similar only to itself. Equal eigenvalues are necessary but not enough.
+V: math: B=P^{-1}AP
 
 T: Quadratic forms
 Q: Look at x squared minus y squared near the origin. Is the origin a minimum, a maximum or neither?

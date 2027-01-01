@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.032
+Find the inverse of the matrix with rows (2, 1) and (5, 3).
+
+00:00:07.400 --> 00:00:09.606
+Put the identity matrix next to A.
+
+00:00:09.606 --> 00:00:15.123
+Row operations that turn A into the identity will turn the identity into the inverse.
+
+00:00:16.300 --> 00:00:18.435
+We want a 1 in the top left.
+
+00:00:18.435 --> 00:00:20.723
+Dividing by 2 gives fractions.
+
+00:00:20.723 --> 00:00:24.001
+Instead, subtract 2 times row 1 from row 2.
+
+00:00:25.200 --> 00:00:27.973
+Now swap the rows, and the 1 is where we want it.
+
+00:00:29.100 --> 00:00:31.084
+What removes the 2 in the second row?
+
+00:00:35.400 --> 00:00:37.994
+Subtract 2 times row 1 from row 2.
+
+00:00:37.994 --> 00:00:40.664
+On the right, 1 minus minus 4 is 5.
+
+00:00:40.664 --> 00:00:42.952
+Take care with the signs here.
+
+00:00:44.100 --> 00:00:46.361
+Multiply row 2 by minus 1.
+
+00:00:47.500 --> 00:00:49.300
+Subtract row 2 from row 1.
+
+00:00:49.300 --> 00:00:53.729
+The left side is the identity, so the right side is the inverse.
+
+00:00:54.900 --> 00:00:57.695
+How can you be sure without trusting any of these steps?
+
+00:01:02.000 --> 00:01:02.784
+Multiply.
+
+00:01:02.784 --> 00:01:06.356
+A times its inverse must be the identity.
+
+00:01:06.356 --> 00:01:08.796
+First entry: 6 minus 5 is 1.
+
+00:01:08.796 --> 00:01:11.584
+Next to it: minus 2 plus 2 is 0.
+
+00:01:11.584 --> 00:01:12.368
+It works.
+
+00:01:13.500 --> 00:01:14.173
+Your turn.
+
+00:01:14.173 --> 00:01:19.089
+Find the inverse of the matrix with rows (1, 2) and (3, 7), and check it.

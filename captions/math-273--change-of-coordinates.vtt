@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.503
+A point has coordinates (1, 3) on normal graph paper.
+
+00:00:03.503 --> 00:00:07.668
+You turn and stretch the grid, but the point stays where it is.
+
+00:00:07.668 --> 00:00:09.387
+Do its coordinates change?
+
+00:00:13.700 --> 00:00:14.765
+Here is a hint.
+
+00:00:14.765 --> 00:00:17.749
+A distance is 2 metres or 200 centimetres.
+
+00:00:17.749 --> 00:00:19.951
+What changed, and what did not?
+
+00:00:23.300 --> 00:00:28.966
+A vector is an object, and its coordinates are a description that depends on the basis.
+
+00:00:28.966 --> 00:00:31.701
+Put the basis vectors in the columns of P.
+
+00:00:31.701 --> 00:00:36.911
+Then P turns new coordinates into standard ones, and the inverse of P goes back.
+
+00:00:37.600 --> 00:00:38.519
+For example.
+
+00:00:38.519 --> 00:00:41.124
+Take the basis (1, 1) and (-1, 1).
+
+00:00:41.124 --> 00:00:46.639
+The point (1, 3) is 2 steps along the first and 1 step along the second.
+
+00:00:46.639 --> 00:00:49.013
+Its new coordinates are (2, 1).
+
+00:00:49.700 --> 00:00:53.512
+Someone says: The coordinates of a vector are the vector itself.
+
+00:00:53.512 --> 00:00:54.287
+Do you agree?
+
+00:00:56.600 --> 00:00:57.180
+Your turn.
+
+00:00:57.180 --> 00:01:01.123
+What are the coordinates of the first basis vector in its own basis?

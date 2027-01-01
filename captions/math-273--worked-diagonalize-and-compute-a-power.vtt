@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.459
+Let A have rows (4, 1) and (2, 3).
+
+00:00:02.459 --> 00:00:06.293
+Diagonalize A, and use this to find A to the power 3.
+
+00:00:09.600 --> 00:00:17.472
+From the eigenvalue example we know: 5 with eigenvector (1, 1), and 2 with eigenvector (1, -2).
+
+00:00:18.600 --> 00:00:24.083
+Put the eigenvectors in the columns of P, and the eigenvalues on the diagonal of D.
+
+00:00:25.200 --> 00:00:28.208
+May you write the 2 first and the 5 second in D?
+
+00:00:32.600 --> 00:00:36.074
+Yes, but then you must swap the columns of P too.
+
+00:00:36.074 --> 00:00:38.130
+The order in both must match.
+
+00:00:38.130 --> 00:00:40.115
+Next, find the inverse of P.
+
+00:00:40.115 --> 00:00:42.029
+Its determinant is minus 3.
+
+00:00:43.200 --> 00:00:44.136
+Now the power.
+
+00:00:44.136 --> 00:00:47.945
+In the middle, each P inverse meets a P, and they cancel.
+
+00:00:47.945 --> 00:00:49.749
+Only the outer ones remain.
+
+00:00:50.900 --> 00:00:58.687
+The power of a diagonal matrix is easy: 5 to the power 3 is 125, and 2 to the power 3 is 8.
+
+00:00:59.800 --> 00:01:02.672
+Multiply P by D to the power 3.
+
+00:01:02.672 --> 00:01:06.840
+This scales the columns of P by 125 and by 8.
+
+00:01:08.000 --> 00:01:11.832
+Multiply by the inverse and divide by 3.
+
+00:01:11.832 --> 00:01:17.963
+For the first entry: 250 plus 8 is 258, and a third of it is 86.
+
+00:01:19.100 --> 00:01:22.758
+For the third power, direct multiplication is just as fast.
+
+00:01:22.758 --> 00:01:24.369
+When does this method win?
+
+00:01:28.700 --> 00:01:30.250
+For high powers.
+
+00:01:30.250 --> 00:01:37.998
+The power 100 needs the same few steps, only with 5 to the 100 and 2 to the 100.
+
+00:01:37.998 --> 00:01:44.487
+A quick check: the diagonal 86 plus 47 is 133, which is 125 plus 8.
+
+00:01:45.600 --> 00:01:46.461
+Your turn.
+
+00:01:46.461 --> 00:01:49.389
+Let A have rows (3, 1) and (0, 2).
+
+00:01:49.389 --> 00:01:54.987
+Use its eigenvectors (1, 0) and (1, -1) to find A to the power 4.

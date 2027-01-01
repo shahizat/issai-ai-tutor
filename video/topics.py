@@ -7,9 +7,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "
 import numpy as np, soundfile as sf
 import build_topics
 from engine import *
+from matplotlib.font_manager import FontProperties
+from matplotlib.mathtext import MathTextParser
 FPS = 20
 
-SAY = [(r"\bO\((.*?)\)", r"O of \1"), (r"==", " equals equals "), (r"<=|≤", " at most "), (r">=|≥", " at least "), (r"(?<=\w) < (?=\w)", " is less than "), (r"(?<=\w) > (?=\w)", " is greater than "), (r" = ", " equals "), (r" [-−–] (?=\d)", " minus "),
+SAY = [(r"\bu1\b", "u one"), (r"\bu2\b", "u two"), (r"\be1\b", "e one"), (r"\be2\b", "e two"), (r"(\d?)([xy]{1,2})\^2", r"\1 \2 squared"), (r"(\d)xy", r"\1 x y"), (r" - (?=\w)", " minus "), (r"\bO\((.*?)\)", r"O of \1"), (r"==", " equals equals "), (r"<=|≤", " at most "), (r">=|≥", " at least "), (r"(?<=\w) < (?=\w)", " is less than "), (r"(?<=\w) > (?=\w)", " is greater than "), (r" = ", " equals "), (r" [-−–] (?=\d)", " minus "),
        (r"(?<![\w])[-−–](?=\d)", "minus "), (r"\*(?=[a-z])", "star "), (r" × |(?<=\d)\*(?=\d)| \* ", " times "), (r" / (?=\w)", " divided by "), (r" \+ ", " plus "), (r"\bC\+\+", "C plus plus"), (r"²", " squared"), (r"\^(\w+)", r" to the power \1"), (r"%", " percent"), (r"[\[\]{}|]", " "), (r"_", " ")]
 
 
@@ -72,6 +74,63 @@ def slides(t):
     return [(t["Q"], q, 4), ("Here is a hint. " + t["H"], h, 3), (t["K"], k, .3), ("For example. " + t["E"], e, .3), ("Someone says: " + t["X"] + " Do you agree?", x, 2), ("Your turn. " + t["N"], n, 1.5)]
 
 
+_mt = MathTextParser("path"); _fp = FontProperties(size=100)
+def width(m, size): return _mt.parse(f"${m}$", 72, _fp)[0] * size / 7200 if m else 0
+
+
+def math_row(s, d, y, size, color, a=1):
+    """Draw one display: text in math mode, and matrices written as [1 2 | 3; 4 5 | 6]. * marks an entry."""
+    d = d.replace(r"\frac", r"\dfrac"); parts, gap = [x for x in re.split(r"(\[[^\]]*\])", d) if x.strip()], .16
+    def plan(size):
+        L = []
+        for x in parts:
+            if x[0] == "[":
+                R = [r.split() for r in x[1:-1].split(";")]; W = [max(width(r[j].lstrip("*"), size) for r in R) if R[0][j] != "|" else 0 for j in range(len(R[0]))]
+                L.append((R, W, sum(W) + size * .011 * (len(W) - 1) + .36))
+            else: x = re.sub(r"\\$", r"\\ ", x.strip()); L.append((x, None, width(x, size)))
+        return L, sum(l[2] for l in L) + gap * (len(L) - 1)
+    L, tot = plan(size)
+    if tot > 14.2: size *= 14.2 / tot; L, tot = plan(size)
+    x, rh = 8 - tot / 2, size * .0215
+    for R, W, w in L:
+        if W is None: s.text(x, y, f"${R}$", size, color, a, ha="left")
+        else:
+            h = rh * len(R) / 2 + .05
+            for bx, k in ((x, 1), (x + w, -1)): s.line([bx + .12 * k, bx, bx, bx + .12 * k], [y + h, y + h, y - h, y - h], color, 2.5, a)
+            cx = x + .18
+            for j, cw in enumerate(W):
+                if R[0][j] == "|": s.line([cx, cx], [y - h + .05, y + h - .05], MUTE, 1.5, a)
+                else:
+                    for i, r in enumerate(R): s.text(cx + cw / 2, y + rh * ((len(R) - 1) / 2 - i), f"${r[j].lstrip('*')}$", size, YEL if r[j][0] == "*" else color, a)
+                cx += cw + size * .011
+        x += w + gap
+
+
+def worked_slides(t):
+    def label(s, x, y, color):
+        s.text(8, y, build_topics.label(x), 25, color)
+    def problem(s): s.text(8, 7.0, "The problem", 22, YEL); para(s, nice(t["Q"]), 4.7, 36, width=50); s.note("Try the first step on paper.", color=MUTE)
+    def step(prev, x, n):
+        if re.match(r"Row \d|Solve A", x[2]): prev = next(y for y in reversed(t["steps"][:t["steps"].index(x)]) if y[0] == "S" and re.fullmatch(r"\[[^\]]*\]", y[3]))   # read from the last matrix
+        def d(s):
+            para(s, nice(t["Q"]), 7.35, 19, MUTE, 110)
+            if prev: math_row(s, prev[3], 5.75, 25, MUTE, .75); s.arrow(8 - 4.2, 4.5, 8 - 4.2, 3.85, GRN, lw=3)
+            label(s, x[2], 4.17, GRN); math_row(s, x[3], 2.45, 33, INK)
+        return d
+    def think(prev, q):
+        def d(s): para(s, nice(t["Q"]), 7.35, 19, MUTE, 110); prev and math_row(s, prev[3], 5.5, 30, INK); s.box(1.5, 1.4, 13, 2.3, PANEL, YEL); para(s, q, 2.55, 29, width=58)
+        return d
+    def turn(s): s.text(8, 7.0, "Your turn", 22, YEL); para(s, nice(t["N"]), 4.7, 34, width=52); s.note("Take your steps to the tutor.", color=MUTE)
+    out, prev, n = [(t["Q"], problem, 3)], None, 0
+    for x in t["steps"]:
+        if x[0] == "W": out.append((x[1], think(prev, x[1]), 4))
+        else: n += 1; out.append((x[1], step(prev, x, n), .8)); prev = x
+    return out + [("Your turn. " + t["N"], turn, 2)]
+
+
+def nice(t): return re.sub(r"\^2", "²", t)
+
+
 def frame(s, draw, pause=None, p=None):
     s.begin(); draw(s) if p is None else draw(s, p)
     if pause is not None: s.think(pause)
@@ -79,8 +138,8 @@ def frame(s, draw, pause=None, p=None):
 
 
 def render(t, out):
-    s = Scene(t["T"] if len(t["T"]) < 52 else t["T"][:50] + "…", t["course"]); audio, items, vtt, clock, last = [], [], ["WEBVTT", ""], 0.0, None
-    for text, draw, pause in slides(t):
+    s = Scene(t["T"] if len(t["T"]) < 72 else t["T"][:70] + "…", t["course"]); audio, items, vtt, clock, last = [], [], ["WEBVTT", ""], 0.0, None
+    for text, draw, pause in (worked_slides(t) if "steps" in t else slides(t)):
         a = speak(spoken(text)); dur = round((len(a) / SR + .35) * 10) / 10; img = frame(s, draw)
         if hasattr(draw, "animated"):      # the figure moves while the example is read
             n = round(dur * FPS * .9)
@@ -111,14 +170,16 @@ if __name__ == "__main__":
     a = sys.argv[1:]; part, still = (1, 1), None
     if "--part" in a: i = a.index("--part"); part = tuple(map(int, a[i + 1].split("/"))); del a[i:i + 2]
     if "--still" in a: i = a.index("--still"); still = a[i + 1]; del a[i:i + 2]
-    T = [t for t in build_topics.load() if not a or t["id"] in a or t["dir"] in a]
+    T = [t for t in build_topics.load() + build_topics.load_worked() if not a or t["id"] in a or t["dir"] in a]
     if still:
         from PIL import Image
         R = []
         for t in T:
+            if "steps" in t: continue
             s = Scene(t["T"], t["course"]); R.append(np.concatenate([np.asarray(Image.fromarray(frame(s, f)).resize((480, 270))) for _, f, _ in slides(t)], 1)); plt.close(s.fig)
         Image.fromarray(np.concatenate(R)).save(still); sys.exit()
     (ROOT / "videos").mkdir(exist_ok=True)
     for t in T[part[0] - 1::part[1]]:
         out = ROOT / f"videos/{t['dir']}--{t['slug']}.mp4"
+        if not out.exists() and len(T) > 1: subprocess.run([sys.executable, __file__, t["id"]], check=True); continue   # a fresh process per video keeps memory low
         if not out.exists(): tmp = out.with_suffix(".part.mp4"); d = render(t, tmp); tmp.rename(out); print(f"{t['id']}: {d:.0f} s", flush=True)

@@ -10,7 +10,7 @@ help that lets the student move again.
 | 1 | No hint yet. Ask the student to find the weak step in their own answer | hinted |
 | 2 | One Socratic hint **together with** the lesson link and the video link | assisted |
 | 3 | A smaller case, or a concrete number to try | assisted |
-| 4 | A similar worked example with one step missing | assisted |
+| 4 | A similar worked example with one step missing. If the topic notes list a **Worked example**, send its page and video link, and ask the student to pause at each question | assisted |
 | 5 | The direct explanation in a few sentences, then a re-test from another angle | assisted |
 
 ## Moving on the ladder
