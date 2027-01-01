@@ -1,4 +1,4 @@
-"""Build lesson-index.md and lesson-index.json from the front matter of lessons/*/README.md.
+"""Build lesson-index.md and lesson-index.json from the metadata of lessons/*/README.md.
 
 Usage: python tools/build_index.py [--base https://github.com/<owner>/<repo>] [--check]
 """
@@ -9,9 +9,9 @@ BASE = "https://github.com/shahizat/issai-ai-tutor"
 
 
 def front_matter(path):
-    """Read the small YAML subset the lessons use: `key: value` and `key: [a, "b"]`."""
-    head = re.match(r"---\n(.*?)\n---\n", path.read_text("utf-8"), re.S)
-    if not head: raise SystemExit(f"{path}: no front matter")
+    """Read the hidden metadata comment at the top of a page. It is the small YAML subset the lessons use: `key: value` and `key: [a, "b"]`."""
+    head = re.match(r"<!-- lesson\n(.*?)\n-->\n", path.read_text("utf-8"), re.S)
+    if not head: raise SystemExit(f"{path}: no lesson metadata")
     out = {}
     for line in head[1].splitlines():
         k, v = line.split(":", 1); v = v.strip()

@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: derivative-limit
 title: "The derivative as a limit"
 courses: [MATH 161]
 subskills: ["limits & continuity", "differentiation rules"]
 aliases: ["derivative", "limit definition", "tangent slope", "difference quotient", "производная", "предел", "туынды", "шек"]
 review: pending-faculty-review
----
+-->
 
 # The derivative as a limit
 

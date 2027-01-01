@@ -56,7 +56,7 @@ video with sound. Keep the file below 10 MB. GitHub blocks files above 100 MiB.
 
 ## 4. Write the student page
 
-`lessons/<id>/README.md`, with the sections of the existing pages. Front matter needs `id`,
+`lessons/<id>/README.md`, with the sections of the existing pages. The hidden `<!-- lesson` block at the top needs `id`,
 `title`, `courses`, `subskills`, `aliases` and `review`. Put the words a student would type
 into `aliases`, in English, Russian and Kazakh. The lab runs with the standard library and
 starts with a prediction. The open question stays unanswered on the page.

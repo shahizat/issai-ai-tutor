@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: convolution
 title: "Convolution: one small detector, everywhere"
 courses: [CSCI 494, SCAI 305]
 subskills: ["CNNs", "filtering and enhancement"]
 aliases: ["convolution", "cnn", "kernel", "filter", "feature map", "edge detection", "weight sharing", "свёртка", "свертка", "сверточная сеть", "үйірткі"]
 review: pending-faculty-review
----
+-->
 
 # Convolution: one small detector, everywhere
 

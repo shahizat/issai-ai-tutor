@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: astar-search
 title: "A* search: a hint about the goal"
 courses: [CSCI 390]
 subskills: ["uninformed & informed (A*) search", "agent data structures & heuristics"]
 aliases: ["a*", "a star", "a-star", "heuristic search", "informed search", "admissible", "эвристический поиск", "алгоритм a*", "эвристика"]
 review: pending-faculty-review
----
+-->
 
 # A* search: a hint about the goal
 

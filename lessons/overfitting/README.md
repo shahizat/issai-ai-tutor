@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: overfitting
 title: "Overfitting: when zero error is bad news"
 courses: [CSCI 447, CSCI 494, SCAI 220]
 subskills: ["bias-variance, overfitting, regularization", "bias-variance trade-off", "model selection for a dataset"]
 aliases: ["overfitting", "underfitting", "generalization", "bias variance", "validation set", "regularization", "переобучение", "недообучение", "артық үйрену"]
 review: pending-faculty-review
----
+-->
 
 # Overfitting: when zero error is bad news
 

@@ -99,7 +99,7 @@ If you move or rename the repository, run `python tools/build_index.py --base ht
 
 - **Model answers are in the repository**, in `tutor-notes/`. Anyone with access can read them. They are for practice. Never add graded questions.
 - Narration and captions are in English only. Russian and Kazakh search words need a check by a native speaker.
-- The tutor can be wrong. So can the lessons, until someone who teaches the course has reviewed them: see `review` at the top of each page.
+- The tutor can be wrong. So can the lessons, until someone who teaches the course has reviewed them: see `review` in the hidden block at the top of each page's source.
 
 ## Credits
 

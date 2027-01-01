@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: diffusion
 title: "Diffusion models: learning to remove noise"
 courses: [CSCI 496]
 subskills: ["diffusion models", "loss functions for generation"]
 aliases: ["diffusion", "ddpm", "denoising", "noise schedule", "image generation", "диффузионная модель", "диффузия", "диффузиялық модель"]
 review: pending-faculty-review
----
+-->
 
 # Diffusion models: learning to remove noise
 

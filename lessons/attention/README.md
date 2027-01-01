@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: attention
 title: "Attention: a weighted look at every word"
 courses: [CSCI 494, CSCI 393, CSCI 496]
 subskills: ["attention & Transformers", "attention & the transformer family (BERT/GPT)", "transformers for language"]
 aliases: ["attention", "self-attention", "transformer", "query key value", "qkv", "softmax", "positional encoding", "внимание", "трансформер", "механизм внимания", "назар механизмі"]
 review: pending-faculty-review
----
+-->
 
 # Attention: a weighted look at every word
 

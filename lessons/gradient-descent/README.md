@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: gradient-descent
 title: "Gradient descent: choosing the step size"
 courses: [CSCI 494, CSCI 447]
 subskills: ["gradient/SGD & optimizers", "logistic regression & loss surfaces"]
 aliases: ["gradient descent", "learning rate", "step size", "sgd", "optimizer", "divergence", "градиентный спуск", "скорость обучения", "градиенттік түсу"]
 review: pending-faculty-review
----
+-->
 
 # Gradient descent: choosing the step size
 

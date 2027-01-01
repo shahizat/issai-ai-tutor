@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: agent-loop
 title: "AI agents: plan, act, observe, recover"
 courses: [SCAI 401]
 subskills: ["tool use", "planning", "error recovery"]
 aliases: ["agent", "ai agent", "agentic", "tool use", "tool calling", "prompt injection", "react loop", "агент", "ии-агент", "вызов инструментов", "ai агент"]
 review: pending-faculty-review
----
+-->
 
 # AI agents: plan, act, observe, recover
 

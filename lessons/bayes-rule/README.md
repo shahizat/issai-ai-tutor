@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: bayes-rule
 title: "Bayes' rule: why base rates matter"
 courses: [MATH 321, CSCI 390]
 subskills: ["conditional probability & Bayes", "Bayesian networks & reasoning"]
 aliases: ["bayes", "conditional probability", "base rate", "posterior", "prior", "байес", "условная вероятность", "шартты ықтималдық"]
 review: pending-faculty-review
----
+-->
 
 # Bayes' rule: why base rates matter
 

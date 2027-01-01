@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: eigenvectors
 title: "Eigenvectors: directions that survive"
 courses: [MATH 273]
 subskills: ["eigenvalues, eigenvectors, diagonalization", "linear transformations"]
 aliases: ["eigenvector", "eigenvalue", "diagonalization", "characteristic polynomial", "собственный вектор", "собственное значение", "меншікті вектор", "меншікті мән"]
 review: pending-faculty-review
----
+-->
 
 # Eigenvectors: directions that survive
 

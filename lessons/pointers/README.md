@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: pointers
 title: "Pointers: why swap() does nothing"
 courses: [CSCI 151]
 subskills: ["pointers & memory management", "functions & decomposition"]
 aliases: ["pointer", "pointers in c", "pass by value", "malloc", "address", "segmentation fault", "указатель", "көрсеткіш"]
 review: pending-faculty-review
----
+-->
 
 # Pointers: why swap() does nothing
 

@@ -1,11 +1,11 @@
----
+<!-- lesson
 id: hash-tables
 title: "Hash tables: when O(1) breaks"
 courses: [CSCI 152, CSCI 270]
 subskills: ["hash tables", "complexity & scalability analysis", "hashing"]
 aliases: ["hash table", "hash map", "hashing", "collision", "load factor", "dictionary", "хеш-таблица", "хеш таблица", "хеш-кесте"]
 review: pending-faculty-review
----
+-->
 
 # Hash tables: when O(1) breaks
 
